@@ -60,6 +60,21 @@
   border-bottom: 1px solid var(--divider-color);
 }
 
+.corner {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: var(--s-half) 2px;
+  min-width: 0;
+}
+
+.week-total {
+  font-weight: bold;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .day-head {
   padding: var(--s-half) var(--s-half) var(--s-half) var(--s);
   border-left: 1px solid var(--divider-color);

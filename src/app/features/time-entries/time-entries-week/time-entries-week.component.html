@@ -3,8 +3,10 @@
   class="scroll"
 >
   <div class="week">
-    <!-- header: day name and the day's total -->
-    <div class="corner"></div>
+    <!-- header: the week's total, then day name and the day's total -->
+    <div class="corner">
+      <span class="week-total">{{ weekIntervalTotal() }}h</span>
+    </div>
     @for (d of days(); track d.day) {
       <div class="day-head">
         <div class="day-name">{{ d.dayStart | localeDate: 'EEEE' }}</div>

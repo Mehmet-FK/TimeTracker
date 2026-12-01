@@ -145,6 +145,59 @@ describe('TimeEntriesWeekComponent', () => {
     expect(head.querySelector('.day-total')?.textContent?.trim()).toBe('2h 1m - 2.25h');
   });
 
+  describe('week total in the corner cell', () => {
+    const cornerText = (): string | undefined =>
+      (fixture.nativeElement.querySelector('.corner') as HTMLElement).textContent?.trim();
+
+    it('equals the sum of the day interval totals', () => {
+      fixture.componentRef.setInput('rows', [
+        ...rows,
+        {
+          task,
+          entry: {
+            id: 'e3',
+            start: at('2026-10-15', '09:00'),
+            end: at('2026-10-15', '09:10'),
+          },
+          isArchived: false,
+        },
+        {
+          task,
+          entry: {
+            id: 'e4',
+            start: at('2026-10-18', '12:00'),
+            end: at('2026-10-18', '13:06'),
+          },
+          isArchived: false,
+        },
+      ]);
+      fixture.detectChanges();
+
+      const daySum = fixture.componentInstance
+        .days()
+        .reduce((sum, d) => sum + d.intervalTotal, 0);
+      // 2.5h (Tue) + 0.25h (Thu) + 1.25h (Sun) = 4h
+      expect(daySum).toBe(4);
+      expect(cornerText()).toBe('4h');
+    });
+
+    it('shows 0h for a week without entries', () => {
+      fixture.componentRef.setInput('rows', []);
+      fixture.detectChanges();
+
+      expect(cornerText()).toBe('0h');
+    });
+
+    it('updates when the week changes', () => {
+      expect(cornerText()).toBe('2.5h');
+
+      fixture.componentRef.setInput('weekStart', '2026-10-19');
+      fixture.detectChanges();
+
+      expect(cornerText()).toBe('0h');
+    });
+  });
+
   it('places entries by time with title, duration and project color', () => {
     const [first] = blocks();
 
