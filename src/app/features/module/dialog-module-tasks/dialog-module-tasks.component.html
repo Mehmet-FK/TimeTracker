@@ -1,0 +1,34 @@
+<div class="module-tasks-header">
+  <h2 mat-dialog-title>{{ data.module.name }}</h2>
+  <button
+    mat-icon-button
+    class="module-tasks-close-btn"
+    [aria-label]="T.F.MODULE.CANCEL | translate"
+    mat-dialog-close
+  >
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<mat-dialog-content>
+  @if (data.tasks.length) {
+    <ul class="module-task-list">
+      @for (task of data.tasks; track task.id) {
+        <li class="module-task-item">{{ task.title }}</li>
+      }
+    </ul>
+  } @else {
+    <p class="module-no-tasks">{{ T.F.MODULE.NO_TASKS | translate }}</p>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button
+    mat-button
+    type="button"
+    class="module-tasks-cancel-btn"
+    mat-dialog-close
+  >
+    {{ T.F.MODULE.CANCEL | translate }}
+  </button>
+</mat-dialog-actions>

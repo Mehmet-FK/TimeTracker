@@ -24,6 +24,10 @@ import {
   DialogEditModuleData,
   DialogEditModuleResult,
 } from '../../features/module/dialog-edit-module/dialog-edit-module.component';
+import {
+  DialogModuleTasksComponent,
+  DialogModuleTasksData,
+} from '../../features/module/dialog-module-tasks/dialog-module-tasks.component';
 
 @Component({
   selector: 'modules-page',
@@ -63,12 +67,6 @@ export class ModulesPageComponent {
     }
     return map;
   });
-  readonly selectedModule = computed(
-    () => this.modules().find((m) => m.id === this.selectedModuleId()) ?? null,
-  );
-  readonly selectedTasks = computed(
-    () => this.tasksByModule().get(this.selectedModuleId() ?? '') ?? [],
-  );
   readonly showCreateHint = computed(() =>
     this.modules().every((m) => m.id === GENERAL_MODULE_ID),
   );
@@ -81,12 +79,30 @@ export class ModulesPageComponent {
     this.brokenIconIds.update((s) => new Set(s).add(moduleId));
   }
 
-  selectModule(moduleId: string): void {
-    this.selectedModuleId.set(this.selectedModuleId() === moduleId ? null : moduleId);
-  }
-
-  closeTasks(): void {
-    this.selectedModuleId.set(null);
+  /** Opens the tasks of a module in a dialog; the card stays highlighted while it is open. */
+  async selectModule(moduleId: string): Promise<void> {
+    const module = this.modules().find((m) => m.id === moduleId);
+    if (!module) {
+      return;
+    }
+    this.selectedModuleId.set(moduleId);
+    await firstValueFrom(
+      this._matDialog
+        .open<DialogModuleTasksComponent, DialogModuleTasksData>(
+          DialogModuleTasksComponent,
+          {
+            restoreFocus: true,
+            width: '480px',
+            maxWidth: '100vw',
+            maxHeight: '90vh',
+            data: { module, tasks: this.tasksByModule().get(moduleId) ?? [] },
+          },
+        )
+        .afterClosed(),
+    );
+    if (this.selectedModuleId() === moduleId) {
+      this.selectedModuleId.set(null);
+    }
   }
 
   async startAdd(): Promise<void> {
