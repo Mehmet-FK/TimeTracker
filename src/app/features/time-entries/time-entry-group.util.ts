@@ -41,6 +41,8 @@ export interface TimeEntryGroup<T extends GroupableRow> {
   key: string;
   label: string;
   rows: T[];
+  /** Exact time of the group's pieces. */
+  durationMs: number;
   /** Hours of the group's pieces, each rounded up to 15 minutes (as in the week view). */
   intervalHours: number;
 }
@@ -65,12 +67,19 @@ export const groupTimeEntries = <T extends GroupableRow>(
       }
       let group = groups.get(piece.key);
       if (!group) {
-        group = { key: piece.key, label: piece.label, rows: [], intervalHours: 0 };
+        group = {
+          key: piece.key,
+          label: piece.label,
+          rows: [],
+          durationMs: 0,
+          intervalHours: 0,
+        };
         groups.set(piece.key, group);
       }
       if (!group.rows.includes(row)) {
         group.rows.push(row);
       }
+      group.durationMs += piece.durationMs;
       group.intervalHours += getIntervalHours(piece.durationMs);
     }
   }

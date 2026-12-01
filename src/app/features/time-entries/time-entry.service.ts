@@ -377,6 +377,27 @@ export class TimeEntryService {
     return { rows, entriesTotal, dayTotal };
   }
 
+  /**
+   * Total tracked on the logical days fromDay..toDay (inclusive) according to
+   * timeSpentOnDay, incl. time without entries; live and archived tasks.
+   */
+  async getTrackedTotal(fromDay: string, toDay: string): Promise<number> {
+    const allTasks = await this._getAllTasks();
+    let total = 0;
+    for (const task of allTasks) {
+      // parent totals are the sum of their sub tasks
+      if (task.subTaskIds?.length) {
+        continue;
+      }
+      for (const [day, ms] of Object.entries(task.timeSpentOnDay || {})) {
+        if (day >= fromDay && day <= toDay) {
+          total += ms || 0;
+        }
+      }
+    }
+    return total;
+  }
+
   /** All entries overlapping [start, end), from live and archived tasks. */
   async getEntriesBetween(start: number, end: number): Promise<TimeEntryRow[]> {
     const { liveTasks, archivedTasks } = await this._getLiveAndArchivedTasks();

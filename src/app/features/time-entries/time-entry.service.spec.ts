@@ -263,6 +263,28 @@ describe('TimeEntryService', () => {
     });
   });
 
+  describe('getTrackedTotal', () => {
+    it('sums the tracked time of leaf tasks on the days of the range', async () => {
+      const store = TestBed.inject(MockStore);
+      const live = createTask('live', {
+        timeSpentOnDay: { '2026-10-09': H, '2026-10-10': 2 * H, '2026-10-12': H },
+      });
+      const parent = createTask('parent', {
+        subTaskIds: ['live'],
+        timeSpentOnDay: { '2026-10-10': 2 * H },
+      });
+      store.overrideSelector(selectAllTasks, [live, parent]);
+      store.refreshState();
+      const archived = createTask('archived', {
+        timeSpentOnDay: { '2026-10-11': H, '2026-10-13': H },
+      });
+      archive = { ids: ['archived'], entities: { archived } };
+
+      expect(await service.getTrackedTotal('2026-10-10', '2026-10-12')).toBe(4 * H);
+      expect(await service.getTrackedTotal('2026-10-10', '2026-10-10')).toBe(2 * H);
+    });
+  });
+
   describe('getEntriesBetween', () => {
     it('collects entries of live and archived tasks overlapping the range', async () => {
       const store = TestBed.inject(MockStore);

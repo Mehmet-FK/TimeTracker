@@ -41,9 +41,9 @@ describe('time-entry-group.util', () => {
 
     const groups = groupTimeEntries([a], 'day', ctx);
 
-    expect(groups.map((g) => [g.key, g.rows, g.intervalHours])).toEqual([
-      ['2026-10-12', [a], 1],
-      ['2026-10-13', [a], 0.5],
+    expect(groups.map((g) => [g.key, g.rows, g.durationMs, g.intervalHours])).toEqual([
+      ['2026-10-12', [a], H, 1],
+      ['2026-10-13', [a], 20 * MIN, 0.5],
     ]);
   });
 
@@ -70,7 +70,7 @@ describe('time-entry-group.util', () => {
       row('a', at('2026-10-12', '09:00'), at('2026-10-12', '09:07')),
       row('b', at('2026-10-12', '10:00'), at('2026-10-12', '11:01')),
       row('c', at('2026-10-13', '22:50'), at('2026-10-14', '00:40')),
-      row('d', at('2026-10-16', '08:00'), at('2026-10-16', '08:00') + 44 * MIN),
+      row('d', at('2026-10-16', '08:00'), at('2026-10-16', '08:44')),
     ];
 
     const groups = groupTimeEntries(rows, 'day', ctx);
@@ -108,9 +108,18 @@ describe('time-entry-group.util', () => {
         durationMs: r.entry.end - r.entry.start,
       },
     ];
-    const a = { ...row('a', at('2026-10-12', '09:00'), at('2026-10-12', '10:00')), tag: 'x' };
-    const b = { ...row('b', at('2026-10-13', '09:00'), at('2026-10-13', '09:05')), tag: 'x' };
-    const c = { ...row('c', at('2026-10-12', '11:00'), at('2026-10-12', '11:30')), tag: 'a' };
+    const a = {
+      ...row('a', at('2026-10-12', '09:00'), at('2026-10-12', '10:00')),
+      tag: 'x',
+    };
+    const b = {
+      ...row('b', at('2026-10-13', '09:00'), at('2026-10-13', '09:05')),
+      tag: 'x',
+    };
+    const c = {
+      ...row('c', at('2026-10-12', '11:00'), at('2026-10-12', '11:30')),
+      tag: 'a',
+    };
 
     const groups = groupTimeEntries([a, b, c], byTag, ctx);
 
