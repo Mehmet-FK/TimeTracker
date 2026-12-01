@@ -149,7 +149,7 @@
   @include mq(xs) {
     grid-template-columns:
       minmax(120px, 1fr) minmax(120px, 1fr)
-      140px 100px 100px 80px 76px;
+      140px 100px 100px 80px;
   }
   align-items: center;
   gap: var(--s);
@@ -183,10 +183,13 @@
   text-overflow: ellipsis;
 }
 
-.actions-cell {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
+// invisible anchor of the row context menu, moved to the pointer on open
+.row-menu-trigger {
+  position: fixed;
+  width: 0;
+  height: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .task-cell {

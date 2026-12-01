@@ -301,11 +301,105 @@ describe('TimeEntriesPageComponent', () => {
       ).toBe(false);
     });
 
-    it('shows the move button on the entry', async () => {
+    const entryRowEl = (): HTMLElement =>
+      fixture.nativeElement.querySelector('.day-groups .entry-row:not(.header)');
+
+    const menuItems = (): HTMLButtonElement[] =>
+      Array.from(document.querySelectorAll('.mat-mdc-menu-panel button[mat-menu-item]'));
+
+    const rightClick = async (el: HTMLElement): Promise<MouseEvent> => {
+      const event = new MouseEvent('contextmenu', {
+        bubbles: true,
+        cancelable: true,
+        clientX: 50,
+        clientY: 60,
+      });
+      el.dispatchEvent(event);
+      await settle();
+      return event;
+    };
+
+    afterEach(() => {
+      document.querySelectorAll('.cdk-overlay-container').forEach((el) => el.remove());
+    });
+
+    it('has no move, note or delete buttons in the list rows', async () => {
       await createComponent('list');
 
       expect(taskTitles()).toEqual(['Write report']);
-      expect(fixture.nativeElement.querySelector('button.move-btn')).not.toBeNull();
+      const row = entryRowEl();
+      expect(row.querySelector('button.move-btn')).toBeNull();
+      expect(row.querySelector('button')).toBeNull();
+      expect(row.querySelector('.actions-cell')).toBeNull();
+    });
+
+    it('opens the move search on a double-click on the task text', async () => {
+      await createComponent('list');
+
+      const title = entryRowEl().querySelector('.task-title') as HTMLElement;
+      title.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+      await settle();
+
+      expect(moveComponent().isMoving()).toBe(true);
+      expect(entryRowEl().querySelector('input.move-input')).not.toBeNull();
+    });
+
+    it('opens a menu with Note and Delete on right-click instead of the browser menu', async () => {
+      await createComponent('list');
+
+      const event = await rightClick(entryRowEl());
+
+      expect(event.defaultPrevented).toBe(true);
+      expect(menuItems().map((b) => b.textContent!.trim())).toEqual([
+        jasmine.stringContaining(T.F.TIME_ENTRIES.NOTE),
+        jasmine.stringContaining(T.F.TIME_ENTRIES.DELETE),
+      ]);
+    });
+
+    it('opens the note of the entry from the row menu', async () => {
+      await createComponent('list');
+      await rightClick(entryRowEl());
+
+      document.querySelector<HTMLButtonElement>('.row-menu-note')!.click();
+      await settle();
+
+      expect(panelService.open).toHaveBeenCalledOnceWith({
+        taskId: 't1',
+        entryId: 'e-t1',
+      });
+    });
+
+    it('deletes the entry from the row menu after confirming', async () => {
+      const dialog = TestBed.inject(MatDialog) as jasmine.SpyObj<MatDialog>;
+      dialog.open.and.returnValue({ afterClosed: () => of(true) } as any);
+      await createComponent('list');
+      await rightClick(entryRowEl());
+
+      document.querySelector<HTMLButtonElement>('.row-menu-delete')!.click();
+      await settle();
+
+      expect(dialog.open).toHaveBeenCalledTimes(1);
+      expect(timeEntryService.deleteEntry).toHaveBeenCalledOnceWith('t1', 'e-t1');
+    });
+
+    it('offers only Note for the running entry', async () => {
+      (TestBed.inject(TimeEntryRecorderService) as any).openSession.set({
+        taskId: 't1',
+        start: START,
+        lastSeen: START + 60_000,
+      });
+      await createComponent('list');
+
+      const runningRow = fixture.nativeElement.querySelector(
+        '.entry-row.is-running',
+      ) as HTMLElement;
+      expect(runningRow.querySelector('button')).toBeNull();
+      const event = await rightClick(runningRow);
+
+      expect(event.defaultPrevented).toBe(true);
+      expect(menuItems().length).toBe(1);
+      menuItems()[0].click();
+      expect(panelService.open).toHaveBeenCalledOnceWith({ isRunning: true });
     });
 
     it('moves the entry from the list and shows it under the new task', async () => {

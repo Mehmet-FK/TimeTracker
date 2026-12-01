@@ -4,9 +4,11 @@ import {
   computed,
   DestroyRef,
   effect,
+  ElementRef,
   inject,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { Store } from '@ngrx/store';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -23,6 +25,12 @@ import {
   MatOption,
 } from '@angular/material/autocomplete';
 import { MatDialog } from '@angular/material/dialog';
+import {
+  MatMenu,
+  MatMenuContent,
+  MatMenuItem,
+  MatMenuTrigger,
+} from '@angular/material/menu';
 import { MatButtonToggle, MatButtonToggleGroup } from '@angular/material/button-toggle';
 import { TranslatePipe } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
@@ -134,6 +142,10 @@ export interface TimeEntriesListData {
     MatExpansionPanel,
     MatExpansionPanelHeader,
     MatExpansionPanelTitle,
+    MatMenu,
+    MatMenuContent,
+    MatMenuItem,
+    MatMenuTrigger,
   ],
 })
 export class TimeEntriesPageComponent {
@@ -442,6 +454,32 @@ export class TimeEntriesPageComponent {
     // a moved entry gets a new id, so its note panel would point nowhere
     this._closeNotePanelFor(row);
     await this._reload();
+  }
+
+  private readonly _rowMenuTrigger = viewChild('rowMenuTrigger', {
+    read: MatMenuTrigger,
+  });
+  private readonly _rowMenuAnchor = viewChild<ElementRef<HTMLElement>>('rowMenuTrigger');
+
+  /**
+   * Right-click on a list row: opens the row menu (Note, Delete) at the
+   * pointer instead of the browser's menu. `row` is null for the running row,
+   * whose menu offers only Note.
+   */
+  onRowContextMenu(event: MouseEvent, row: TimeEntryRow | null): void {
+    event.preventDefault();
+    const trigger = this._rowMenuTrigger();
+    const anchor = this._rowMenuAnchor()?.nativeElement;
+    if (!trigger || !anchor) {
+      return;
+    }
+    if (trigger.menuOpen) {
+      trigger.closeMenu();
+    }
+    anchor.style.left = `${event.clientX}px`;
+    anchor.style.top = `${event.clientY}px`;
+    trigger.menuData = { row };
+    trigger.openMenu();
   }
 
   openNote(row: TimeEntryRow): void {

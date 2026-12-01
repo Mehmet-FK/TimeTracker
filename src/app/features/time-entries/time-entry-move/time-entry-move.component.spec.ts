@@ -110,6 +110,39 @@ describe('TimeEntryMoveComponent', () => {
     expect(button()).toBeNull();
   });
 
+  const dblClick = (): void => {
+    fixture.nativeElement.dispatchEvent(new MouseEvent('dblclick', { bubbles: true }));
+    fixture.detectChanges();
+  };
+
+  it('ignores a double-click in the default button mode', () => {
+    dblClick();
+
+    expect(button()).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('input.move-input')).toBeNull();
+  });
+
+  it('has no button and opens the search on a double-click with the dblclick trigger', () => {
+    fixture.componentRef.setInput('trigger', 'dblclick');
+    fixture.detectChanges();
+    expect(button()).toBeNull();
+
+    dblClick();
+
+    expect(fixture.componentInstance.isMoving()).toBe(true);
+    expect(fixture.nativeElement.querySelector('input.move-input')).not.toBeNull();
+  });
+
+  it('does not open the search on a double-click when disabled', () => {
+    fixture.componentRef.setInput('trigger', 'dblclick');
+    fixture.componentRef.setInput('isDisabled', true);
+    fixture.detectChanges();
+
+    dblClick();
+
+    expect(fixture.componentInstance.isMoving()).toBe(false);
+  });
+
   it('offers only leaf tasks and filters them by the query', () => {
     expect(component.options().map((t) => t.id)).toEqual(['sub', 't1', 't2', 't3']);
 

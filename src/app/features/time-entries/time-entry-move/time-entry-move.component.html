@@ -43,7 +43,7 @@
   </mat-autocomplete>
 } @else {
   <ng-content></ng-content>
-  @if (!isDisabled()) {
+  @if (!isDisabled() && trigger() === 'button') {
     <button
       mat-icon-button
       type="button"

@@ -241,7 +241,6 @@
             <span role="columnheader">{{ T.F.TIME_ENTRIES.START | translate }}</span>
             <span role="columnheader">{{ T.F.TIME_ENTRIES.END | translate }}</span>
             <span role="columnheader">{{ T.F.TIME_ENTRIES.DURATION | translate }}</span>
-            <span role="columnheader"></span>
           </div>
         </ng-template>
 
@@ -257,6 +256,7 @@
             <div
               class="entry-row is-running"
               role="row"
+              (contextmenu)="onRowContextMenu($event, null)"
             >
               <span
                 class="task-title"
@@ -282,23 +282,52 @@
               <span role="cell">{{ toTimeInputValue(running.start) }}</span>
               <span role="cell">{{ T.F.TIME_ENTRIES.RUNNING | translate }}</span>
               <span role="cell">{{ running.duration | msToString }}</span>
-              <span
-                class="actions-cell"
-                role="cell"
-              >
-                <button
-                  mat-icon-button
-                  class="icon-button-small"
-                  (click)="openRunningNote()"
-                  [matTooltip]="T.F.TIME_ENTRIES.NOTE | translate"
-                  [attr.aria-label]="T.F.TIME_ENTRIES.NOTE | translate"
-                >
-                  <mat-icon>{{ running.note ? 'sticky_note_2' : 'note_add' }}</mat-icon>
-                </button>
-              </span>
             </div>
           </div>
         }
+
+        <div
+          #rowMenuTrigger
+          class="row-menu-trigger"
+          aria-hidden="true"
+          [matMenuTriggerFor]="rowMenu"
+        ></div>
+        <mat-menu #rowMenu="matMenu">
+          <ng-template
+            matMenuContent
+            let-row="row"
+          >
+            @if (row) {
+              <button
+                mat-menu-item
+                class="row-menu-note"
+                (click)="openNote(row)"
+              >
+                <mat-icon>{{ row.entry.note ? 'sticky_note_2' : 'note_add' }}</mat-icon>
+                <span>{{ T.F.TIME_ENTRIES.NOTE | translate }}</span>
+              </button>
+              <button
+                mat-menu-item
+                class="row-menu-delete"
+                (click)="deleteEntry(row)"
+              >
+                <mat-icon>delete</mat-icon>
+                <span>{{ T.F.TIME_ENTRIES.DELETE | translate }}</span>
+              </button>
+            } @else {
+              <button
+                mat-menu-item
+                class="row-menu-note"
+                (click)="openRunningNote()"
+              >
+                <mat-icon>{{
+                  runningEntry()?.note ? 'sticky_note_2' : 'note_add'
+                }}</mat-icon>
+                <span>{{ T.F.TIME_ENTRIES.NOTE | translate }}</span>
+              </button>
+            }
+          </ng-template>
+        </mat-menu>
 
         <div class="day-groups">
           @for (group of d.groups; track group.key) {
@@ -325,6 +354,7 @@
                   <div
                     class="entry-row"
                     role="row"
+                    (contextmenu)="onRowContextMenu($event, row)"
                   >
                     <span
                       class="task-cell"
@@ -335,6 +365,7 @@
                         [entryId]="row.entry.id"
                         [start]="row.entry.start"
                         [end]="row.entry.end"
+                        trigger="dblclick"
                         (moved)="onEntryMoved(row)"
                       >
                         <span class="task-title">
@@ -394,30 +425,6 @@
                     <span role="cell">{{
                       row.entry.end - row.entry.start | msToString
                     }}</span>
-                    <span
-                      class="actions-cell"
-                      role="cell"
-                    >
-                      <button
-                        mat-icon-button
-                        class="icon-button-small"
-                        (click)="openNote(row)"
-                        [matTooltip]="T.F.TIME_ENTRIES.NOTE | translate"
-                        [attr.aria-label]="T.F.TIME_ENTRIES.NOTE | translate"
-                      >
-                        <mat-icon>{{
-                          row.entry.note ? 'sticky_note_2' : 'note_add'
-                        }}</mat-icon>
-                      </button>
-                      <button
-                        mat-icon-button
-                        (click)="deleteEntry(row)"
-                        [matTooltip]="T.F.TIME_ENTRIES.DELETE | translate"
-                        [attr.aria-label]="T.F.TIME_ENTRIES.DELETE | translate"
-                      >
-                        <mat-icon>delete</mat-icon>
-                      </button>
-                    </span>
                     @if (row.entry.tagIds?.length) {
                       <span class="row-tags">
                         @for (tagId of row.entry.tagIds; track tagId) {

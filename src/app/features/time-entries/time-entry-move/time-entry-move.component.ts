@@ -5,6 +5,7 @@ import {
   computed,
   DestroyRef,
   ElementRef,
+  HostListener,
   inject,
   Injector,
   input,
@@ -43,6 +44,8 @@ export const MOVE_BLUR_CLOSE_DELAY_MS = 200;
  * The "Move to another task" control of a time entry, shared by the list and
  * the side drawer. Shows the projected content (the task title) and a button;
  * the button turns into a task search, and picking a task moves the entry.
+ * With trigger 'dblclick' there is no button: a double-click on the content
+ * opens the search (the list rows).
  */
 @Component({
   selector: 'time-entry-move',
@@ -85,6 +88,11 @@ export class TimeEntryMoveComponent {
    * borderless input of the list rows.
    */
   readonly appearance = input<'plain' | 'outline'>('plain');
+  /**
+   * What opens the search: 'button' shows the move button next to the
+   * content, 'dblclick' hides it and opens the search on a double-click.
+   */
+  readonly trigger = input<'button' | 'dblclick'>('button');
   /** Emits the new task id once the entry was moved. It has a new id then. */
   readonly moved = output<string>();
 
@@ -110,6 +118,13 @@ export class TimeEntryMoveComponent {
     afterNextRender(() => this._input()?.nativeElement.focus(), {
       injector: this._injector,
     });
+  }
+
+  @HostListener('dblclick')
+  onDblClick(): void {
+    if (this.trigger() === 'dblclick' && !this.isDisabled() && !this.isMoving()) {
+      this.startMove();
+    }
   }
 
   cancelMove(): void {
