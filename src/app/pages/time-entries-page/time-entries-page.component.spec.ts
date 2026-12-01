@@ -91,8 +91,8 @@ describe('TimeEntriesPageComponent', () => {
 
   beforeEach(() => {
     timeEntryService = jasmine.createSpyObj<TimeEntryService>('TimeEntryService', [
-      'getEntriesForDay',
       'getEntriesBetween',
+      'getTrackedTotal',
       'getUsedFieldValues',
       'addEntry',
       'updateEntry',
@@ -113,11 +113,7 @@ describe('TimeEntriesPageComponent', () => {
       columns: [{ id: 'date', header: 'Date', width: 12 }],
       rows: [],
     });
-    timeEntryService.getEntriesForDay.and.resolveTo({
-      rows: [],
-      entriesTotal: 0,
-      dayTotal: 0,
-    } as any);
+    timeEntryService.getTrackedTotal.and.resolveTo(0);
     timeEntryService.getEntriesBetween.and.resolveTo([]);
     timeEntryService.getUsedFieldValues.and.resolveTo({});
     timeEntryService.addEntry.and.resolveTo();
@@ -269,10 +265,12 @@ describe('TimeEntriesPageComponent', () => {
   });
 
   describe('list view with an entry', () => {
+    const START = new Date(2026, 9, 14, 9, 0).getTime();
+    const END = new Date(2026, 9, 14, 9, 10).getTime();
     const entryRow = (forTask: Task): TimeEntryRow =>
       ({
         task: forTask,
-        entry: { id: `e-${forTask.id}`, start: 1_000_000, end: 2_000_000 },
+        entry: { id: `e-${forTask.id}`, start: START, end: END },
         isArchived: false,
       }) as TimeEntryRow;
 
@@ -285,11 +283,7 @@ describe('TimeEntriesPageComponent', () => {
       fixture.debugElement.query(By.directive(TimeEntryMoveComponent)).componentInstance;
 
     const showEntryOf = (forTask: Task): void => {
-      timeEntryService.getEntriesForDay.and.resolveTo({
-        rows: [entryRow(forTask)],
-        entriesTotal: 1_000_000,
-        dayTotal: 1_000_000,
-      } as any);
+      timeEntryService.getEntriesBetween.and.resolveTo([entryRow(forTask)]);
     };
 
     beforeEach(() => {
@@ -316,7 +310,7 @@ describe('TimeEntriesPageComponent', () => {
 
     it('moves the entry from the list and shows it under the new task', async () => {
       await createComponent('list');
-      timeEntryService.getEntriesForDay.calls.reset();
+      timeEntryService.getEntriesBetween.calls.reset();
       showEntryOf(task2);
 
       await moveComponent().selectTask('t2');
@@ -325,11 +319,11 @@ describe('TimeEntriesPageComponent', () => {
       expect(timeEntryService.updateEntry).toHaveBeenCalledOnceWith(
         't1',
         'e-t1',
-        1_000_000,
-        2_000_000,
+        START,
+        END,
         't2',
       );
-      expect(timeEntryService.getEntriesForDay).toHaveBeenCalled();
+      expect(timeEntryService.getEntriesBetween).toHaveBeenCalled();
       expect(taskTitles()).toEqual(['Review report']);
     });
 
@@ -353,6 +347,131 @@ describe('TimeEntriesPageComponent', () => {
       await settle();
 
       expect(taskTitles()).toEqual(['Review report']);
+    });
+  });
+
+  describe('list view date range and day groups', () => {
+    const at = (d: number, h: number, m: number): number =>
+      new Date(2026, 9, d, h, m).getTime();
+    const rowOf = (id: string, start: number, end: number): TimeEntryRow =>
+      ({ task, entry: { id, start, end }, isArchived: false }) as TimeEntryRow;
+    const text = (selector: string): string[] =>
+      Array.from(fixture.nativeElement.querySelectorAll(selector)).map((el) =>
+        (el as HTMLElement).textContent!.replace(/\s+/g, ' ').trim(),
+      );
+    const groupKeys = (): string[] =>
+      Array.from(fixture.nativeElement.querySelectorAll('.day-group')).map(
+        (el) => (el as HTMLElement).getAttribute('data-group')!,
+      );
+
+    beforeEach(() => {
+      timeEntryService.getEntriesBetween.and.resolveTo([
+        // 10 min -> 0.25 h
+        rowOf('a', at(14, 9, 0), at(14, 9, 10)),
+        // crosses midnight: 20 min on the 14th, 16 min on the 15th
+        rowOf('b', at(14, 23, 40), at(15, 0, 16)),
+      ]);
+      timeEntryService.getTrackedTotal.and.resolveTo(0);
+    });
+
+    it('loads the selected day by default', async () => {
+      await createComponent('list');
+
+      expect(component.rangeTo()).toBe('2026-10-14');
+      expect(timeEntryService.getEntriesBetween).toHaveBeenCalledWith(
+        at(14, 0, 0),
+        at(15, 0, 0),
+      );
+      expect(timeEntryService.getTrackedTotal).toHaveBeenCalledWith(
+        '2026-10-14',
+        '2026-10-14',
+      );
+      expect(groupKeys()).toEqual(['2026-10-14']);
+      // only the part of the crossing entry inside the range counts
+      expect(text('.summary .duration-hours')).toEqual([
+        'F.TIME_ENTRIES.DURATION_H: 0.75',
+      ]);
+    });
+
+    it('shows one open group per day of the range with its rounded hours', async () => {
+      await createComponent('list');
+      component.setRangeTo('2026-10-16');
+      await settle();
+
+      expect(timeEntryService.getEntriesBetween).toHaveBeenCalledWith(
+        at(14, 0, 0),
+        at(17, 0, 0),
+      );
+      expect(groupKeys()).toEqual(['2026-10-14', '2026-10-15']);
+      expect(text('.day-group .group-duration')).toEqual([
+        'F.TIME_ENTRIES.DURATION_H: 0.75',
+        'F.TIME_ENTRIES.DURATION_H: 0.5',
+      ]);
+      expect(text('.summary .duration-hours')).toEqual([
+        'F.TIME_ENTRIES.DURATION_H: 1.25',
+      ]);
+      expect(
+        fixture.nativeElement.querySelectorAll('.day-group.mat-expanded').length,
+      ).toBe(2);
+      expect(text('.day-group .group-label')).toEqual(['2026-10-14', '2026-10-15']);
+    });
+
+    it('closes and opens a group by its header', async () => {
+      await createComponent('list');
+      const header = (): HTMLElement =>
+        fixture.nativeElement.querySelector('.day-group mat-expansion-panel-header');
+
+      header().click();
+      await settle();
+      expect(fixture.nativeElement.querySelector('.day-group.mat-expanded')).toBeNull();
+
+      header().click();
+      await settle();
+      expect(
+        fixture.nativeElement.querySelector('.day-group.mat-expanded'),
+      ).not.toBeNull();
+    });
+
+    it('rejects a start after the end and an end before the start', async () => {
+      await createComponent('list');
+      component.setRangeTo('2026-10-16');
+
+      component.setRangeFrom('2026-10-17');
+      component.setRangeTo('2026-10-13');
+
+      expect(component.day()).toBe('2026-10-14');
+      expect(component.rangeTo()).toBe('2026-10-16');
+      expect(snackService.open).toHaveBeenCalledTimes(2);
+    });
+
+    it('moves the whole range with the arrows and resets it with today', async () => {
+      await createComponent('list');
+      component.setRangeTo('2026-10-16');
+
+      component.shiftPeriod(1);
+      expect([component.day(), component.rangeTo()]).toEqual([
+        '2026-10-15',
+        '2026-10-17',
+      ]);
+
+      component.goToToday();
+      expect([component.day(), component.rangeTo()]).toEqual([
+        '2026-10-14',
+        '2026-10-14',
+      ]);
+    });
+
+    it('shows the range inputs only in the list view', async () => {
+      await createComponent('list');
+      expect(fixture.nativeElement.querySelector('input.range-from')).not.toBeNull();
+      expect(fixture.nativeElement.querySelector('input.range-to')).not.toBeNull();
+
+      component.setView('week');
+      await settle();
+      expect(fixture.nativeElement.querySelector('input.range-from')).toBeNull();
+      expect(
+        fixture.nativeElement.querySelector('.day-nav input[type="date"]'),
+      ).not.toBeNull();
     });
   });
 

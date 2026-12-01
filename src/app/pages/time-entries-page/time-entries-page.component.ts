@@ -11,6 +11,7 @@ import {
 import { Store } from '@ngrx/store';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { NgTemplateOutlet } from '@angular/common';
 import { MatButton, MatIconButton } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
@@ -47,10 +48,19 @@ import {
 } from '../../features/time-entries/dialog-export-range/dialog-export-range.component';
 import { TimeEntryPanelService } from '../../features/time-entries/time-entry-panel.service';
 import {
-  TimeEntriesForDay,
   TimeEntryRow,
   TimeEntryService,
 } from '../../features/time-entries/time-entry.service';
+import {
+  MatExpansionPanel,
+  MatExpansionPanelHeader,
+  MatExpansionPanelTitle,
+} from '@angular/material/expansion';
+import {
+  getGroupsIntervalHours,
+  groupTimeEntries,
+  TimeEntryGroup,
+} from '../../features/time-entries/time-entry-group.util';
 import { TimeEntryRecorderService } from '../../features/time-entries/time-entry-recorder.service';
 import { TIME_ENTRY_FIELDS } from '../../features/time-entries/time-entry-fields.const';
 import {
@@ -82,6 +92,19 @@ import {
 /** Untimed remainders below this are rounding noise from live tracking. */
 const MIN_UNTIMED_MS = 60 * 1000;
 
+const isDayStr = (day: string): boolean => /^\d{4}-\d{2}-\d{2}$/.test(day);
+
+/** Entries of the list's date range, grouped by day. */
+export interface TimeEntriesListData {
+  groups: TimeEntryGroup<TimeEntryRow>[];
+  /** Sum of the entries' durations falling into the range. */
+  entriesTotal: number;
+  /** Total tracked in the range according to timeSpentOnDay (incl. time without entries). */
+  dayTotal: number;
+  /** Hours of all entry pieces, each rounded up to 15 minutes. */
+  intervalHours: number;
+}
+
 @Component({
   selector: 'time-entries-page',
   templateUrl: './time-entries-page.component.html',
@@ -90,6 +113,7 @@ const MIN_UNTIMED_MS = 60 * 1000;
   standalone: true,
   imports: [
     FormsModule,
+    NgTemplateOutlet,
     MatButton,
     MatIconButton,
     MatIcon,
@@ -107,6 +131,9 @@ const MIN_UNTIMED_MS = 60 * 1000;
     TagComponent,
     TimeEntriesWeekComponent,
     TimeEntryMoveComponent,
+    MatExpansionPanel,
+    MatExpansionPanelHeader,
+    MatExpansionPanelTitle,
   ],
 })
 export class TimeEntriesPageComponent {
@@ -124,8 +151,11 @@ export class TimeEntriesPageComponent {
   readonly toTimeInputValue = toTimeInputValue;
   readonly getCalendarDayStr = getCalendarDayStr;
 
+  /** Selected day; in the list view the first day of the range. */
   readonly day = signal<string>(this._dateService.todayStr());
-  readonly data = signal<TimeEntriesForDay | null>(null);
+  /** Last day (inclusive) of the list view's range; never before `day`. */
+  readonly rangeTo = signal<string>(this._dateService.todayStr());
+  readonly data = signal<TimeEntriesListData | null>(null);
   readonly view = signal<'list' | 'week'>(
     localStorage.getItem(LS.TIME_ENTRIES_VIEW) === 'week' ? 'week' : 'list',
   );
@@ -159,9 +189,10 @@ export class TimeEntriesPageComponent {
       return null;
     }
     const diffMs = this._dateService.getStartOfNextDayDiffMs();
-    if (
-      !(this.day() in splitDurationByDay(session.start, session.lastSeen + 1, diffMs))
-    ) {
+    const days = Object.keys(
+      splitDurationByDay(session.start, session.lastSeen + 1, diffMs),
+    );
+    if (!days.some((d) => this._isInRange(d))) {
       return null;
     }
     return {
@@ -173,7 +204,7 @@ export class TimeEntriesPageComponent {
     };
   });
 
-  /** Time tracked on the day that has no entry (legacy data or idle time). */
+  /** Time tracked in the range that has no entry (legacy data or idle time). */
   readonly untimedTotal = computed(() => {
     const data = this.data();
     if (!data) {
@@ -181,11 +212,15 @@ export class TimeEntriesPageComponent {
     }
     const running = this.runningEntry();
     const runningOnDay = running
-      ? splitDurationByDay(
-          running.start,
-          running.start + running.duration,
-          this._dateService.getStartOfNextDayDiffMs(),
-        )[this.day()] || 0
+      ? Object.entries(
+          splitDurationByDay(
+            running.start,
+            running.start + running.duration,
+            this._dateService.getStartOfNextDayDiffMs(),
+          ),
+        )
+          .filter(([d]) => this._isInRange(d))
+          .reduce((sum, [, ms]) => sum + ms, 0)
       : 0;
     const untimed = data.dayTotal - data.entriesTotal - runningOnDay;
     return untimed >= MIN_UNTIMED_MS ? untimed : 0;
@@ -217,6 +252,7 @@ export class TimeEntriesPageComponent {
         return;
       }
       this.day();
+      this.rangeTo();
       this.view();
       this._liveTimeEntries();
       this._sessionKey();
@@ -228,9 +264,39 @@ export class TimeEntriesPageComponent {
   // DAY NAVIGATION
   // --------------
   goToDay(day: string): void {
-    if (/^\d{4}-\d{2}-\d{2}$/.test(day)) {
+    if (isDayStr(day)) {
       this.day.set(day);
+      this.rangeTo.set(day);
     }
+  }
+
+  /** Sets the first day of the list range; a start after the end is rejected. */
+  setRangeFrom(day: string, input?: HTMLInputElement): void {
+    if (!isDayStr(day) || day > this.rangeTo()) {
+      this._rejectRangeInput(input, this.day());
+      return;
+    }
+    this.day.set(day);
+  }
+
+  /** Sets the last day of the list range; an end before the start is rejected. */
+  setRangeTo(day: string, input?: HTMLInputElement): void {
+    if (!isDayStr(day) || day < this.day()) {
+      this._rejectRangeInput(input, this.rangeTo());
+      return;
+    }
+    this.rangeTo.set(day);
+  }
+
+  private _rejectRangeInput(input: HTMLInputElement | undefined, value: string): void {
+    if (input) {
+      input.value = value;
+    }
+    this._showError(T.F.TIME_ENTRIES.ERR_EXPORT_RANGE);
+  }
+
+  private _isInRange(day: string): boolean {
+    return day >= this.day() && day <= this.rangeTo();
   }
 
   setView(view: 'list' | 'week'): void {
@@ -243,14 +309,16 @@ export class TimeEntriesPageComponent {
     this.shiftDay(this.view() === 'week' ? direction * 7 : direction);
   }
 
+  /** Moves the day (and the list range, keeping its length) by whole days. */
   shiftDay(days: number): void {
-    this.day.set(
-      getDbDateStr(new Date(shiftByDays(combineDayAndTime(this.day(), '12:00'), days))),
-    );
+    const shift = (day: string): string =>
+      getDbDateStr(new Date(shiftByDays(combineDayAndTime(day, '12:00'), days)));
+    this.day.set(shift(this.day()));
+    this.rangeTo.set(shift(this.rangeTo()));
   }
 
   goToToday(): void {
-    this.day.set(this._dateService.todayStr());
+    this.goToDay(this._dateService.todayStr());
   }
 
   // ADD
@@ -438,13 +506,34 @@ export class TimeEntriesPageComponent {
       }
       return;
     }
-    const [data, usedFieldValues] = await Promise.all([
-      this._timeEntryService.getEntriesForDay(this.day()),
+    const from = this.day();
+    const to = this.rangeTo();
+    const diffMs = this._dateService.getStartOfNextDayDiffMs();
+    const [rows, dayTotal, usedFieldValues] = await Promise.all([
+      // logical days start at the configured start of the day
+      this._timeEntryService.getEntriesBetween(
+        combineDayAndTime(from, '00:00') + diffMs,
+        combineDayAndTime(to, '00:00', 1) + diffMs,
+      ),
+      this._timeEntryService.getTrackedTotal(from, to),
       this._timeEntryService.getUsedFieldValues(),
     ]);
-    // ignore results of an outdated load (e.g. the day changed meanwhile)
+    // ignore results of an outdated load (e.g. the range changed meanwhile)
     if (loadId === this._loadCounter) {
-      this.data.set(data);
+      const groups = groupTimeEntries(
+        [...rows].sort((a, b) => a.entry.start - b.entry.start),
+        'day',
+        {
+          startOfNextDayDiffMs: diffMs,
+          isKeyIncluded: (day) => day >= from && day <= to,
+        },
+      );
+      this.data.set({
+        groups,
+        entriesTotal: groups.reduce((sum, g) => sum + g.durationMs, 0),
+        dayTotal,
+        intervalHours: getGroupsIntervalHours(groups),
+      });
       this.usedFieldValues.set(usedFieldValues);
     }
   }

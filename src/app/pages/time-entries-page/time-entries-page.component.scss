@@ -15,6 +15,7 @@
 
 .day-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s-half);
   margin-bottom: var(--s2);
@@ -24,9 +25,66 @@
   margin-left: auto;
 }
 
+.date-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-half);
+  min-width: 0;
+}
+
+.range-part {
+  display: flex;
+  align-items: center;
+  gap: var(--s-quarter);
+  min-width: 0;
+}
+
+.range-label {
+  color: var(--text-color-muted);
+  font-size: var(--font-size-sm);
+}
+
+.day-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s);
+}
+
+.running-list {
+  margin-bottom: var(--s);
+}
+
+// the panel clips its content, so a table wider than the panel scrolls
+.day-group .entry-list {
+  overflow-x: auto;
+}
+
+.group-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s) var(--s2);
+}
+
+.group-label {
+  font-weight: bold;
+}
+
+.group-duration {
+  color: var(--text-color-muted);
+  font-size: var(--font-size-sm);
+}
+
 @media (max-width: 599px) {
   .day-nav {
     flex-wrap: wrap;
+  }
+
+  // the range gets its own line below the arrows and the view toggle
+  .date-range {
+    order: 1;
+    flex: 1 1 100%;
   }
 
   .add-form {
