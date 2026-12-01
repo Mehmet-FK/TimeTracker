@@ -151,6 +151,8 @@
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
+  // pressing and dragging moves the entry; no text selection while doing so
+  user-select: none;
 
   &:hover,
   &:focus-visible {
@@ -166,6 +168,31 @@
     align-items: center;
     gap: var(--s-half);
   }
+
+  &.is-dragging {
+    z-index: 2;
+    cursor: grabbing;
+    box-shadow: var(--whiteframe-shadow-3dp);
+  }
+}
+
+// invisible top and bottom strips of an entry: dragging them resizes it
+.edge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 5px;
+  cursor: ns-resize;
+  // a touch on an edge resizes instead of scrolling the week
+  touch-action: none;
+}
+
+.edge-top {
+  top: 0;
+}
+
+.edge-bottom {
+  bottom: 0;
 }
 
 // sibling of the block button, in its top right corner

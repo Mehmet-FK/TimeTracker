@@ -16,7 +16,8 @@ const localDayStart = (t: number): number => {
 
 const toStep = (t: number, round: (n: number) => number): number => {
   const dayStart = localDayStart(t);
-  return dayStart + round((t - dayStart) / WEEK_DRAG_STEP_MS) * WEEK_DRAG_STEP_MS;
+  const snappedOffset = round((t - dayStart) / WEEK_DRAG_STEP_MS) * WEEK_DRAG_STEP_MS;
+  return dayStart + snappedOffset;
 };
 
 /** Nearest grid time (counted from local midnight, so DST days stay on the grid). */

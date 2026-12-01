@@ -12,7 +12,9 @@ import { selectAllProjects } from '../../project/store/project.selectors';
 import { selectTaskEntities } from '../../tasks/store/task.selectors';
 import { selectAllTagsWithoutMyDay } from '../../tag/store/tag.reducer';
 import { DEFAULT_TASK, Task } from '../../tasks/task.model';
-import { TimeEntryRow } from '../time-entry.service';
+import { TimeEntryRow, TimeEntryService } from '../time-entry.service';
+import { SnackService } from '../../../core/snack/snack.service';
+import { T } from '../../../t.const';
 import { combineDayAndTime } from '../time-entry.util';
 import { DateTimeFormatService } from '../../../core/date-time-format/date-time-format.service';
 
@@ -22,6 +24,9 @@ describe('TimeEntriesWeekComponent', () => {
   let fixture: ComponentFixture<TimeEntriesWeekComponent>;
   let panelService: jasmine.SpyObj<TimeEntryPanelService>;
   let openSession: ReturnType<typeof signal<OpenTimeEntrySession | null>>;
+  let timeEntryService: jasmine.SpyObj<TimeEntryService>;
+  let snackService: jasmine.SpyObj<SnackService>;
+  let setOpenSessionStart: jasmine.Spy;
 
   const task: Task = {
     ...DEFAULT_TASK,
@@ -57,7 +62,14 @@ describe('TimeEntriesWeekComponent', () => {
     panelService = jasmine.createSpyObj<TimeEntryPanelService>('TimeEntryPanelService', [
       'open',
     ]);
+    (panelService as { entryChangedCount: unknown }).entryChangedCount = signal(0);
     openSession = signal<OpenTimeEntrySession | null>(null);
+    timeEntryService = jasmine.createSpyObj<TimeEntryService>('TimeEntryService', [
+      'updateEntry',
+    ]);
+    timeEntryService.updateEntry.and.resolveTo();
+    snackService = jasmine.createSpyObj<SnackService>('SnackService', ['open']);
+    setOpenSessionStart = jasmine.createSpy('setOpenSessionStart');
 
     TestBed.configureTestingModule({
       imports: [TimeEntriesWeekComponent, TranslateModule.forRoot()],
@@ -73,7 +85,12 @@ describe('TimeEntriesWeekComponent', () => {
           ],
         }),
         { provide: TimeEntryPanelService, useValue: panelService },
-        { provide: TimeEntryRecorderService, useValue: { openSession } },
+        {
+          provide: TimeEntryRecorderService,
+          useValue: { openSession, setOpenSessionStart },
+        },
+        { provide: TimeEntryService, useValue: timeEntryService },
+        { provide: SnackService, useValue: snackService },
         {
           provide: DateTimeFormatService,
           useValue: { currentLocale: () => 'en-gb', formatTime: () => '09:00' },
@@ -270,5 +287,196 @@ describe('TimeEntriesWeekComponent', () => {
     expect(running.textContent).toContain('30m');
     running.click();
     expect(panelService.open).toHaveBeenCalledWith({ isRunning: true });
+  });
+
+  describe('drag', () => {
+    const col = (i: number): DOMRect =>
+      (
+        fixture.nativeElement.querySelectorAll('.day-col')[i] as HTMLElement
+      ).getBoundingClientRect();
+    /** Screen point of day column `day` (0 = Monday) at `hours` past midnight. */
+    const point = (day: number, hours: number): [number, number] => {
+      const rect = col(day);
+      const halfWidth = rect.width / 2;
+      const offsetY = (rect.height * hours) / 24;
+      return [rect.left + halfWidth, rect.top + offsetY];
+    };
+    const pointer = (
+      target: EventTarget,
+      type: string,
+      [clientX, clientY]: [number, number],
+    ): void => {
+      target.dispatchEvent(
+        new PointerEvent(type, {
+          bubbles: true,
+          cancelable: true,
+          clientX,
+          clientY,
+          button: 0,
+          pointerId: 1,
+          isPrimary: true,
+        }),
+      );
+      fixture.detectChanges();
+    };
+    const flush = async (): Promise<void> => {
+      await fixture.whenStable();
+      fixture.detectChanges();
+    };
+
+    it('moves an entry to another day and saves it on release', async () => {
+      // Tuesday 09:00 - 10:30, pressed at 09:30, released Wednesday 11:30
+      pointer(blocks()[0], 'pointerdown', point(1, 9.5));
+      pointer(document, 'pointermove', point(2, 10.5));
+      pointer(document, 'pointermove', point(2, 11.5));
+      pointer(document, 'pointerup', point(2, 11.5));
+      document
+        .elementFromPoint(...point(2, 11.5))
+        ?.dispatchEvent(new MouseEvent('click'));
+      await flush();
+
+      expect(timeEntryService.updateEntry).toHaveBeenCalledOnceWith(
+        't1',
+        'e1',
+        at('2026-10-14', '11:00'),
+        at('2026-10-14', '12:30'),
+      );
+      expect(panelService.entryChangedCount()).toBe(1);
+      expect(panelService.open).not.toHaveBeenCalled();
+      expect(fixture.componentInstance.drag()).toBeNull();
+    });
+
+    it('shows the new start and end while dragging', () => {
+      pointer(blocks()[0], 'pointerdown', point(1, 9.5));
+      pointer(document, 'pointermove', point(1, 11.5));
+
+      expect(fixture.componentInstance.drag()).toEqual({
+        key: 'e1',
+        start: at('2026-10-13', '11:00'),
+        end: at('2026-10-13', '12:30'),
+      });
+      expect(
+        fixture.nativeElement.querySelector('.is-dragging .drag-time'),
+      ).not.toBeNull();
+      expect(parseFloat(blocks()[0].style.top)).toBeCloseTo((11 / 24) * 100, 2);
+    });
+
+    it('resizes by the bottom edge with a resize cursor', async () => {
+      const edge = blocks()[0].querySelector('.edge-bottom') as HTMLElement;
+      expect(getComputedStyle(edge).cursor).toBe('ns-resize');
+
+      pointer(edge, 'pointerdown', point(1, 10.5));
+      pointer(document, 'pointermove', point(1, 11.6));
+      pointer(document, 'pointerup', point(1, 11.6));
+      await flush();
+
+      expect(timeEntryService.updateEntry).toHaveBeenCalledOnceWith(
+        't1',
+        'e1',
+        at('2026-10-13', '09:00'),
+        at('2026-10-13', '11:30'),
+      );
+    });
+
+    it('resizes by the top edge and keeps the minimum duration', async () => {
+      const edge = blocks()[0].querySelector('.edge-top') as HTMLElement;
+
+      pointer(edge, 'pointerdown', point(1, 9));
+      pointer(document, 'pointermove', point(1, 13));
+      pointer(document, 'pointerup', point(1, 13));
+      await flush();
+
+      expect(timeEntryService.updateEntry).toHaveBeenCalledOnceWith(
+        't1',
+        'e1',
+        at('2026-10-13', '10:15'),
+        at('2026-10-13', '10:30'),
+      );
+    });
+
+    it('returns the entry to its place and shows an error when saving fails', async () => {
+      timeEntryService.updateEntry.and.rejectWith(new Error('nope'));
+
+      pointer(blocks()[0], 'pointerdown', point(1, 9.5));
+      pointer(document, 'pointermove', point(1, 12.5));
+      pointer(document, 'pointerup', point(1, 12.5));
+      await flush();
+
+      expect(snackService.open).toHaveBeenCalledWith({
+        type: 'ERROR',
+        msg: T.F.TIME_ENTRIES.ERR_SAVE,
+      });
+      expect(panelService.entryChangedCount()).toBe(0);
+      expect(fixture.componentInstance.drag()).toBeNull();
+      expect(blocks()[0].style.top).toBe(`${(9 / 24) * 100}%`);
+    });
+
+    it('cancels with Esc and saves nothing', async () => {
+      pointer(blocks()[0], 'pointerdown', point(1, 9.5));
+      pointer(document, 'pointermove', point(1, 12.5));
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+      fixture.detectChanges();
+
+      expect(fixture.componentInstance.drag()).toBeNull();
+      expect(blocks()[0].style.top).toBe(`${(9 / 24) * 100}%`);
+
+      pointer(document, 'pointerup', point(1, 12.5));
+      blocks()[0].click();
+      await flush();
+
+      expect(timeEntryService.updateEntry).not.toHaveBeenCalled();
+      expect(panelService.open).not.toHaveBeenCalled();
+    });
+
+    it('keeps a short click a click: no drag, the panel opens', async () => {
+      const [x, y] = point(1, 9.5);
+      pointer(blocks()[0], 'pointerdown', [x, y]);
+      pointer(document, 'pointermove', [x + 2, y + 1]);
+      pointer(document, 'pointerup', [x + 2, y + 1]);
+      blocks()[0].click();
+      await flush();
+
+      expect(fixture.componentInstance.drag()).toBeNull();
+      expect(timeEntryService.updateEntry).not.toHaveBeenCalled();
+      expect(panelService.open).toHaveBeenCalledWith({ taskId: 't1', entryId: 'e1' });
+    });
+
+    it('ignores a right-button press', () => {
+      blocks()[0].dispatchEvent(
+        new PointerEvent('pointerdown', { bubbles: true, button: 2, pointerId: 1 }),
+      );
+      pointer(document, 'pointermove', point(1, 12.5));
+
+      expect(fixture.componentInstance.drag()).toBeNull();
+    });
+
+    describe('running entry', () => {
+      beforeEach(() => {
+        openSession.set({
+          taskId: 't1',
+          start: at('2026-10-14', '08:00'),
+          lastSeen: at('2026-10-14', '10:00'),
+        });
+        fixture.detectChanges();
+      });
+
+      const running = (): HTMLElement =>
+        fixture.nativeElement.querySelector('.block.is-running');
+
+      it('has a top edge but no bottom edge', () => {
+        expect(running().querySelector('.edge-top')).not.toBeNull();
+        expect(running().querySelector('.edge-bottom')).toBeNull();
+      });
+
+      it('moves only its start', async () => {
+        pointer(running(), 'pointerdown', point(2, 8.5));
+        pointer(document, 'pointermove', point(2, 7.5));
+        pointer(document, 'pointerup', point(2, 7.5));
+        await flush();
+
+        expect(setOpenSessionStart).toHaveBeenCalledOnceWith(at('2026-10-14', '07:00'));
+        expect(timeEntryService.updateEntry).not.toHaveBeenCalled();
+      });
+    });
   });
 });

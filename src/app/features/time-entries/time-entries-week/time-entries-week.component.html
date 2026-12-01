@@ -26,8 +26,9 @@
         </div>
       }
     </div>
-    @for (d of days(); track d.day) {
+    @for (d of days(); track d.day; let dayIndex = $index) {
       <div
+        #dayCol
         class="day-col"
         [style.height.px]="HOUR_HEIGHT_PX * 24"
         [style.background-size]="'100% ' + HOUR_HEIGHT_PX + 'px'"
@@ -38,6 +39,7 @@
             class="block"
             [class.is-running]="block.item.target.isRunning"
             [class.is-short]="block.height < SHORT_BLOCK_PERCENT"
+            [class.is-dragging]="drag()?.key === block.item.key"
             cdkOverlayOrigin
             #origin="cdkOverlayOrigin"
             [style.top.%]="block.top"
@@ -47,12 +49,34 @@
             [style.--block-color]="block.item.color"
             (mouseenter)="hovered.set({ entry: block.item, origin })"
             (mouseleave)="hovered.set(null)"
+            (pointerdown)="onPointerDown($event, block.item, dayIndex, 'move')"
             (click)="open(block.item)"
           >
+            @if (startsIn(block.item, dayIndex)) {
+              <span
+                class="edge edge-top"
+                (pointerdown)="onPointerDown($event, block.item, dayIndex, 'resize-top')"
+              ></span>
+            }
             <span class="block-title">{{ block.item.title }}</span>
-            <span class="block-duration">{{
-              block.item.end - block.item.start | msToString
-            }}</span>
+            @if (drag()?.key === block.item.key) {
+              <span class="block-duration drag-time"
+                >{{ block.item.start | shortTime }} –
+                {{ block.item.end | shortTime }}</span
+              >
+            } @else {
+              <span class="block-duration">{{
+                block.item.end - block.item.start | msToString
+              }}</span>
+            }
+            @if (!block.item.target.isRunning && endsIn(block.item, dayIndex)) {
+              <span
+                class="edge edge-bottom"
+                (pointerdown)="
+                  onPointerDown($event, block.item, dayIndex, 'resize-bottom')
+                "
+              ></span>
+            }
           </button>
           @if (block.item.row) {
             <button
@@ -75,7 +99,7 @@
   </div>
 </div>
 
-@if (hovered(); as h) {
+@if (!drag() && hovered(); as h) {
   <ng-template
     cdkConnectedOverlay
     [cdkConnectedOverlayOrigin]="h.origin"
