@@ -141,6 +141,12 @@ export class TimeEntriesWeekComponent {
   });
 
   readonly days = computed(() => layoutWeek(this.weekStart(), this._entries()));
+  /** The week's 'Duration (h)': the sum of the days' 15-minute-rounded hours. */
+  readonly weekIntervalTotal = computed(
+    () =>
+      Math.round(this.days().reduce((sum, day) => sum + day.intervalTotal, 0) * 100) /
+      100,
+  );
   readonly hours = computed(() =>
     Array.from({ length: 24 }, (_, h) => combineDayAndTime(this.weekStart(), `${h}:00`)),
   );
