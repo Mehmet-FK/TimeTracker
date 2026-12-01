@@ -3,12 +3,14 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  DestroyRef,
   ElementRef,
   inject,
   input,
   output,
   signal,
   viewChild,
+  viewChildren,
 } from '@angular/core';
 import { Store } from '@ngrx/store';
 import {
@@ -20,6 +22,8 @@ import { MatIcon } from '@angular/material/icon';
 import { MatTooltip } from '@angular/material/tooltip';
 import { TranslatePipe } from '@ngx-translate/core';
 import { T } from '../../../t.const';
+import { Log } from '../../../core/log';
+import { SnackService } from '../../../core/snack/snack.service';
 import { MsToStringPipe } from '../../../ui/duration/ms-to-string.pipe';
 import { LocaleDatePipe } from '../../../ui/pipes/locale-date.pipe';
 import { ShortTimePipe } from '../../../ui/pipes/short-time.pipe';
@@ -31,9 +35,15 @@ import { Task } from '../../tasks/task.model';
 import { DEFAULT_PROJECT_COLOR } from '../../work-context/work-context.const';
 import { TimeEntryPanelService, TimeEntryPanelTarget } from '../time-entry-panel.service';
 import { TimeEntryRecorderService } from '../time-entry-recorder.service';
-import { TimeEntryRow } from '../time-entry.service';
+import { TimeEntryRow, TimeEntryService } from '../time-entry.service';
 import { combineDayAndTime } from '../time-entry.util';
 import { layoutWeek } from '../time-entry-week.util';
+import {
+  moveRange,
+  resizeRangeBottom,
+  resizeRangeTop,
+  WeekDragRange,
+} from '../time-entry-week-drag.util';
 
 /** A stored or the running entry as shown in the week. */
 interface WeekEntry {
@@ -49,6 +59,22 @@ interface WeekEntry {
   row?: TimeEntryRow;
 }
 
+export type WeekDragMode = 'move' | 'resize-top' | 'resize-bottom';
+
+/** A pressed entry; it becomes a drag once the pointer moved far enough. */
+interface PendingDrag {
+  entry: WeekEntry;
+  mode: WeekDragMode;
+  pointerId: number;
+  x: number;
+  y: number;
+  dayIndex: number;
+  offsetMs: number;
+  isDragging: boolean;
+}
+
+/** A press moving less than this stays a click. */
+const DRAG_THRESHOLD_PX = 4;
 const HOUR_HEIGHT_PX = 40;
 const DEFAULT_SCROLL_HOUR = 8;
 const HOVER_GAP = 4;
@@ -82,6 +108,8 @@ export class TimeEntriesWeekComponent {
   private readonly _store = inject(Store);
   private readonly _panelService = inject(TimeEntryPanelService);
   private readonly _recorder = inject(TimeEntryRecorderService);
+  private readonly _timeEntryService = inject(TimeEntryService);
+  private readonly _snackService = inject(SnackService);
 
   readonly T = T;
   readonly HOUR_HEIGHT_PX = HOUR_HEIGHT_PX;
@@ -137,8 +165,17 @@ export class TimeEntriesWeekComponent {
         tagIds: session.tagIds,
       });
     }
-    return entries;
+    // the dragged entry shows its new range while dragging and saving
+    const drag = this.drag();
+    return drag
+      ? entries.map((e) =>
+          e.key === drag.key ? { ...e, start: drag.start, end: drag.end } : e,
+        )
+      : entries;
   });
+
+  /** Live range of the entry being dragged (and saved). */
+  readonly drag = signal<({ key: string } & WeekDragRange) | null>(null);
 
   readonly days = computed(() => layoutWeek(this.weekStart(), this._entries()));
   /** The week's 'Duration (h)': the sum of the days' 15-minute-rounded hours. */
@@ -175,7 +212,17 @@ export class TimeEntriesWeekComponent {
   ];
 
   private readonly _scrollEl = viewChild.required<ElementRef<HTMLElement>>('scrollEl');
+  private readonly _dayCols = viewChildren<ElementRef<HTMLElement>>('dayCol');
   private _scrolledWeek: string | null = null;
+  private _pending: PendingDrag | null = null;
+  /** The click following a drag must not open the panel. */
+  private _suppressClick = false;
+  private readonly _docListeners: [string, (e: Event) => void][] = [
+    ['pointermove', (e) => this._onPointerMove(e as PointerEvent)],
+    ['pointerup', (e) => this._onPointerUp(e as PointerEvent)],
+    ['pointercancel', (e) => this._onPointerCancel(e as PointerEvent)],
+    ['keydown', (e) => this._onKeyDown(e as KeyboardEvent)],
+  ];
 
   constructor() {
     // show the week's first entry (or the morning) when a week is opened
@@ -193,6 +240,43 @@ export class TimeEntriesWeekComponent {
         : DEFAULT_SCROLL_HOUR;
       this._scrollEl().nativeElement.scrollTop = Math.max(0, hour - 1) * HOUR_HEIGHT_PX;
     });
+    inject(DestroyRef).onDestroy(() => this._stopListening());
+  }
+
+  /** The entry starts on this day, so its top edge is in this column. */
+  startsIn(entry: WeekEntry, dayIndex: number): boolean {
+    return entry.start >= this._dayStartOf(dayIndex);
+  }
+
+  /** The entry ends on this day, so its bottom edge is in this column. */
+  endsIn(entry: WeekEntry, dayIndex: number): boolean {
+    return entry.end <= this._dayStartOf(dayIndex + 1);
+  }
+
+  /** Press on an entry (mode 'move') or on one of its edges. */
+  onPointerDown(
+    event: PointerEvent,
+    entry: WeekEntry,
+    dayIndex: number,
+    mode: WeekDragMode,
+  ): void {
+    // an edge lies inside the entry; the entry must not start a move as well
+    event.stopPropagation();
+    if (event.button !== 0 || this._pending) {
+      return;
+    }
+    this._suppressClick = false;
+    this._pending = {
+      entry,
+      mode,
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      dayIndex,
+      offsetMs: this._pointerPos(event.clientX, event.clientY, dayIndex).offsetMs,
+      isDragging: false,
+    };
+    this._docListeners.forEach(([type, fn]) => document.addEventListener(type, fn));
   }
 
   delete(entry: WeekEntry): void {
@@ -203,7 +287,145 @@ export class TimeEntriesWeekComponent {
   }
 
   open(entry: WeekEntry): void {
+    if (this._suppressClick) {
+      this._suppressClick = false;
+      return;
+    }
     this.hovered.set(null);
     this._panelService.open(entry.target);
+  }
+
+  private _onPointerMove(event: PointerEvent): void {
+    const p = this._pending;
+    if (!p || event.pointerId !== p.pointerId) {
+      return;
+    }
+    if (!p.isDragging) {
+      if (Math.hypot(event.clientX - p.x, event.clientY - p.y) < DRAG_THRESHOLD_PX) {
+        return;
+      }
+      p.isDragging = true;
+      this.hovered.set(null);
+    }
+    event.preventDefault();
+    this.drag.set({ key: p.entry.key, ...this._rangeFor(p, event) });
+  }
+
+  private _onPointerUp(event: PointerEvent): void {
+    const p = this._pending;
+    if (!p || event.pointerId !== p.pointerId) {
+      return;
+    }
+    this._stopListening();
+    if (!p.isDragging) {
+      // a short click: the click event opens the panel
+      return;
+    }
+    this._blockNextClick();
+    const range = this._rangeFor(p, event);
+    this.drag.set({ key: p.entry.key, ...range });
+    void this._save(p.entry, range);
+  }
+
+  private _onPointerCancel(event: PointerEvent): void {
+    if (this._pending && event.pointerId === this._pending.pointerId) {
+      this._cancel();
+    }
+  }
+
+  private _onKeyDown(event: KeyboardEvent): void {
+    if (event.key === 'Escape' && this._pending) {
+      event.preventDefault();
+      event.stopPropagation();
+      this._cancel();
+    }
+  }
+
+  /** Ends a press or drag; the entry returns to its old place, nothing is saved. */
+  private _cancel(): void {
+    if (this._pending?.isDragging) {
+      this._blockNextClick();
+    }
+    this._stopListening();
+    this.drag.set(null);
+  }
+
+  private _stopListening(): void {
+    this._pending = null;
+    this._docListeners.forEach(([type, fn]) => document.removeEventListener(type, fn));
+  }
+
+  private _blockNextClick(): void {
+    this._suppressClick = true;
+    // the click (if any) follows the pointerup before any timer
+    setTimeout(() => (this._suppressClick = false));
+  }
+
+  private async _save(entry: WeekEntry, range: WeekDragRange): Promise<void> {
+    if (range.start === entry.start && range.end === entry.end) {
+      this.drag.set(null);
+      return;
+    }
+    if (!entry.row) {
+      this._recorder.setOpenSessionStart(range.start);
+      this.drag.set(null);
+      return;
+    }
+    try {
+      await this._timeEntryService.updateEntry(
+        entry.row.task.id,
+        entry.row.entry.id,
+        range.start,
+        range.end,
+      );
+      this._panelService.entryChangedCount.update((n) => n + 1);
+    } catch (e) {
+      Log.err('Saving the dragged time entry failed', e);
+      this._snackService.open({ type: 'ERROR', msg: T.F.TIME_ENTRIES.ERR_SAVE });
+    }
+    this.drag.set(null);
+  }
+
+  private _rangeFor(p: PendingDrag, event: PointerEvent): WeekDragRange {
+    const isRunning = !!p.entry.target.isRunning;
+    const range = { start: p.entry.start, end: p.entry.end };
+    if (p.mode === 'move') {
+      const pos = this._pointerPos(event.clientX, event.clientY);
+      return moveRange(
+        range,
+        pos.offsetMs - p.offsetMs,
+        pos.dayIndex - p.dayIndex,
+        isRunning,
+      );
+    }
+    // an edge stays in the column it was pressed in
+    const { offsetMs } = this._pointerPos(event.clientX, event.clientY, p.dayIndex);
+    const time = this._dayStartOf(p.dayIndex) + offsetMs;
+    return p.mode === 'resize-top'
+      ? resizeRangeTop(range, time)
+      : resizeRangeBottom(range, time, isRunning);
+  }
+
+  /** Day column under the pointer and the time of day it points at. */
+  private _pointerPos(
+    clientX: number,
+    clientY: number,
+    fixedDayIndex?: number,
+  ): { dayIndex: number; offsetMs: number } {
+    const rects = this._dayCols().map((col) => col.nativeElement.getBoundingClientRect());
+    let dayIndex = fixedDayIndex ?? rects.findIndex((rect) => clientX < rect.right);
+    if (dayIndex === -1) {
+      dayIndex = rects.length - 1;
+    }
+    const rect = rects[dayIndex];
+    const fraction = rect?.height
+      ? Math.min(1, Math.max(0, (clientY - rect.top) / rect.height))
+      : 0;
+    const dayLength = this._dayStartOf(dayIndex + 1) - this._dayStartOf(dayIndex);
+    return { dayIndex, offsetMs: fraction * dayLength };
+  }
+
+  private _dayStartOf(dayIndex: number): number {
+    return combineDayAndTime(this.weekStart(), '00:00', dayIndex);
   }
 }
