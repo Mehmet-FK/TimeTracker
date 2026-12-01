@@ -1,0 +1,33 @@
+:host {
+  display: block;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.module-tasks-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s);
+  padding-right: var(--s);
+
+  h2 {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+mat-dialog-content {
+  overflow-y: auto;
+}
+
+.module-task-list {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.module-task-item {
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}

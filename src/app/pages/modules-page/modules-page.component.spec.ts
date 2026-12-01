@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { signal, WritableSignal } from '@angular/core';
 import { Store } from '@ngrx/store';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import {
   selectAllTasks,
   selectAllTasksInActiveProjects,
@@ -16,6 +16,10 @@ import {
   DialogEditModuleComponent,
   DialogEditModuleData,
 } from '../../features/module/dialog-edit-module/dialog-edit-module.component';
+import {
+  DialogModuleTasksComponent,
+  DialogModuleTasksData,
+} from '../../features/module/dialog-module-tasks/dialog-module-tasks.component';
 import { SnackService } from '../../core/snack/snack.service';
 import { T } from '../../t.const';
 import { GENERAL_MODULE, GENERAL_MODULE_ID } from '../../features/module/module.const';
@@ -206,25 +210,68 @@ describe('ModulesPageComponent', () => {
     expect(el.querySelector('.module-create-hint')).toBeTruthy();
   });
 
-  it('lists the tasks of a clicked module and can close the list', () => {
-    cardOf('m1').click();
-    fixture.detectChanges();
-    const items = Array.from(el.querySelectorAll('.module-task-item')).map((e) =>
-      e.textContent!.trim(),
-    );
-    expect(items).toEqual(['Task 1', 'Task 2']);
-
-    (el.querySelector('.module-tasks-close-btn') as HTMLButtonElement).click();
-    fixture.detectChanges();
-    expect(el.querySelector('.module-tasks')).toBeNull();
+  it('wraps the content in the centered component-wrapper like time entries', () => {
+    expect(el.querySelector('.page-wrapper > section.component-wrapper')).toBeTruthy();
+    expect(el.querySelector('.component-wrapper h1.page-title')).toBeTruthy();
+    expect(el.querySelector('.component-wrapper .module-grid')).toBeTruthy();
   });
 
-  it('shows an empty state for a module without tasks', () => {
-    modules.update((m) => [...m, { id: 'm2', name: 'Two' }]);
-    fixture.detectChanges();
-    cardOf('m2').click();
-    fixture.detectChanges();
-    expect(el.querySelector('.module-no-tasks')).toBeTruthy();
+  describe('module tasks dialog', () => {
+    type TasksDialogArgs = [unknown, MatDialogConfig<DialogModuleTasksData>];
+    let afterClosed$: Subject<void>;
+
+    beforeEach(() => {
+      afterClosed$ = new Subject<void>();
+      dialogSpy.open.and.returnValue({ afterClosed: () => afterClosed$ } as any);
+    });
+
+    it('opens the dialog with the module and its tasks on a card click', () => {
+      cardOf('m1').click();
+      fixture.detectChanges();
+
+      expect(dialogSpy.open).toHaveBeenCalledTimes(1);
+      const [type, config] = dialogSpy.open.calls.mostRecent().args as TasksDialogArgs;
+      expect(type).toBe(DialogModuleTasksComponent);
+      expect(config.data!.module).toBe(modules()[1]);
+      expect(config.data!.tasks.map((t) => t.title)).toEqual(['Task 1', 'Task 2']);
+      expect(config.maxWidth).toBe('100vw');
+      expect(config.maxHeight).toBe('90vh');
+    });
+
+    it('passes an empty task list for a module without tasks', () => {
+      modules.update((m) => [...m, { id: 'm2', name: 'Two' }]);
+      fixture.detectChanges();
+      cardOf('m2').click();
+      const [, config] = dialogSpy.open.calls.mostRecent().args as TasksDialogArgs;
+      expect(config.data!.tasks).toEqual([]);
+    });
+
+    it('renders no task list on the page itself', () => {
+      cardOf('m1').click();
+      fixture.detectChanges();
+      expect(el.querySelector('.module-task-item')).toBeNull();
+      expect(el.querySelector('.module-tasks')).toBeNull();
+    });
+
+    it('highlights the card only while the dialog is open', async () => {
+      cardOf('m1').click();
+      fixture.detectChanges();
+      expect(cardOf('m1').classList).toContain('selected');
+
+      afterClosed$.next();
+      afterClosed$.complete();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(fixture.componentInstance.selectedModuleId()).toBeNull();
+      expect(cardOf('m1').classList).not.toContain('selected');
+    });
+
+    it('does not open the tasks dialog from the edit and delete buttons', () => {
+      buttonsOf('m1').edit!.click();
+      buttonsOf('m1').del!.click();
+      const types = dialogSpy.open.calls.allArgs().map((args) => args[0]);
+      expect(types).not.toContain(DialogModuleTasksComponent);
+    });
   });
 
   describe('add and edit dialog', () => {
