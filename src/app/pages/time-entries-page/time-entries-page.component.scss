@@ -15,6 +15,7 @@
 
 .day-nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--s-half);
   margin-bottom: var(--s2);
@@ -54,6 +55,11 @@
   margin-bottom: var(--s);
 }
 
+// the panel clips its content, so a table wider than the panel scrolls
+.day-group .entry-list {
+  overflow-x: auto;
+}
+
 .group-title {
   display: flex;
   flex-wrap: wrap;
@@ -73,6 +79,12 @@
 @media (max-width: 599px) {
   .day-nav {
     flex-wrap: wrap;
+  }
+
+  // the range gets its own line below the arrows and the view toggle
+  .date-range {
+    order: 1;
+    flex: 1 1 100%;
   }
 
   .add-form {
