@@ -36,6 +36,13 @@
     z-index: 1;
     background: var(--bg);
   }
+
+  // the week total stays in the top-left corner, above the hour labels
+  // (.week raises specificity over the base sticky rule further down)
+  .week .corner {
+    left: 0;
+    z-index: 2;
+  }
 }
 
 // touch: the delete control gets a 44px hit area without growing visually
