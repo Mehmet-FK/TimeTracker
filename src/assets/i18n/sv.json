@@ -3,7 +3,7 @@
     "B_INSTALL": {
       "IGNORE": "Ignorera",
       "INSTALL": "Installera",
-      "MSG": "Vill du installera Super Productivity som en PWA?"
+      "MSG": "Vill du installera TimeTracker som en PWA?"
     },
     "B_OFFLINE": "Du är bortkopplad från internet. Synkronisering och begäran om data från ärendeleverantören fungerar inte.",
     "B_RECOVERY_POINT": {
@@ -19,12 +19,12 @@
     },
     "B_SYNC_SAFETY": {
       "DISMISS": "Inte nu",
-      "MSG": "Du har använt Super Productivity ett tag. Konfigurera synkronisering för att säkerhetskopiera dina data och hålla dem säkra på alla enheter.",
+      "MSG": "Du har använt TimeTracker ett tag. Konfigurera synkronisering för att säkerhetskopiera dina data och hålla dem säkra på alla enheter.",
       "SETUP": "Konfigurera synkronisering"
     },
     "B_UPDATE_AVAILABLE": {
       "DOWNLOAD": "Ladda ner",
-      "MSG": "En ny version av Super Productivity är tillgänglig ({{version}})."
+      "MSG": "En ny version av TimeTracker är tillgänglig ({{version}})."
     },
     "CONTEXT_MENU": {
       "CHANGE_PROJECT_SETTINGS": "Ändra projektinställningar",
@@ -88,13 +88,13 @@
   },
   "DONATE_PAGE": {
     "BUTTON_TEXT": "Donera via GitHub Sponsors",
-    "INTRO_1": "Super Productivity finansieras helt av gemenskapen. Det finns ingen spårning, inga annonser och ingen datainsamling — dina uppgifter stannar på din enhet.",
+    "INTRO_1": "TimeTracker finansieras helt av gemenskapen. Det finns ingen spårning, inga annonser och ingen datainsamling — dina uppgifter stannar på din enhet.",
     "INTRO_2": "Om du värderar detta tillvägagångssätt och vill att projektet ska förbli hälsosamt och utvecklas, uppskattas en frivillig donation mycket."
   },
   "EXAMPLE_TASKS": {
     "LEARN_KEYBOARD_SHORTCUTS": {
       "TITLE": "Lär dig tangentbordsgenvägarna",
-      "NOTES": "Super Productivity är utformat för att användas med tangentbordet. Lär dig genvägarna för att arbeta snabbare.\n\n**Så här börjar du:**\n1. Öppna **sidofältsmenyn**\n2. Gå till **Hjälp**\n3. Klicka på **Tangentbordsnavigationstur**"
+      "NOTES": "TimeTracker är utformat för att användas med tangentbordet. Lär dig genvägarna för att arbeta snabbare.\n\n**Så här börjar du:**\n1. Öppna **sidofältsmenyn**\n2. Gå till **Hjälp**\n3. Klicka på **Tangentbordsnavigationstur**"
     },
     "CREATE_PROJECT": {
       "TITLE": "Skapa ditt första projekt",
@@ -228,7 +228,7 @@
       "FEEDBACK_PUBLIC": "Skriv på GitHub Discussions",
       "FEEDBACK_PUBLIC_DESC": "Andra kan se och svara",
       "FEEDBACK_TITLE": "Hur vill du hjälpa till?",
-      "TITLE": "Gillar du Super Productivity?",
+      "TITLE": "Gillar du TimeTracker?",
       "TXT": "Det är ett <strong>gratis projekt med öppen källkod</strong> byggt av entusiaster – ingen spårning, inga annonser. Ett betyg eller ett kort meddelande hjälper fler att upptäcka det."
     },
     "DROPBOX": {
@@ -251,14 +251,14 @@
       }
     },
     "ISSUE": {
-      "CROSS_ORIGIN_BROWSER_WARNING": "Denna integration kommer troligen inte att fungera i din webbläsare. Ladda ner Desktop- eller Android-versionen av Super Productivity!",
+      "CROSS_ORIGIN_BROWSER_WARNING": "Denna integration kommer troligen inte att fungera i din webbläsare. Ladda ner Desktop- eller Android-versionen av TimeTracker!",
       "DEFAULT": {
         "ISSUE_STR": "ärende",
         "ISSUES_STR": "ärenden"
       },
       "DEFAULT_NOTE_LABEL": "Standardanteckning för importerade uppgifter",
       "DEFAULT_PROJECT_DESCRIPTION": "Projekt tilldelat uppgifter som skapats från ärenden.",
-      "DEFAULT_PROJECT_LABEL": "Standardprojekt för Super Productivity",
+      "DEFAULT_PROJECT_LABEL": "Standardprojekt för TimeTracker",
       "DEFAULT_TAGS_LABEL": "Standardtaggar för importerade uppgifter",
       "FORM": {
         "AUTO_ADD_TO_BACKLOG": "Importera automatiskt till standardprojektet (kräver ett standardprojekt)",
@@ -1125,9 +1125,9 @@
         },
         "TITLE": "Synkronisera",
         "WEB_DAV": {
-          "CORS_INFO": "<strong>Få det att fungera i webbläsaren:</strong> För att detta ska fungera i webbläsaren måste du vitlista Super Productivity för CORS-förfrågningar för din webdav-server. Detta kan ha negativa säkerhetskonsekvenser! För nextcloud, <a href=’https://github.com/nextcloud/server/issues/3131’>se denna tråd för mer information</a>. Ett sätt att få detta att fungera på mobilen är att vitlista \"https://app.super-productivity.com\" via Nextcloud-appen <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. Använd på egen risk!</p>",
+          "CORS_INFO": "<strong>Få det att fungera i webbläsaren:</strong> För att detta ska fungera i webbläsaren måste du vitlista TimeTracker för CORS-förfrågningar för din webdav-server. Detta kan ha negativa säkerhetskonsekvenser! För nextcloud, <a href=’https://github.com/nextcloud/server/issues/3131’>se denna tråd för mer information</a>. Ett sätt att få detta att fungera på mobilen är att vitlista \"https://app.super-productivity.com\" via Nextcloud-appen <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. Använd på egen risk!</p>",
           "D_SYNC_FOLDER_PATH": "Sökväg relativt till WebDAV-serverns rot där synkfiler lagras (t.ex. '/super-productivity' eller '/'). Detta är INTE din servers interna katalogsökväg.",
-          "INFO": "WebDAV-implementeringar skiljer sig tyvärr mycket åt. Super Productivity fungerar bra med Nextcloud, <strong>men kanske inte med din leverantör</strong>.",
+          "INFO": "WebDAV-implementeringar skiljer sig tyvärr mycket åt. TimeTracker fungerar bra med Nextcloud, <strong>men kanske inte med din leverantör</strong>.",
           "L_BASE_URL": "Bas-URL",
           "L_PASSWORD": "Lösenord",
           "L_SYNC_FOLDER_PATH": "Sökväg till synkroniseringsmapp",
@@ -1170,7 +1170,7 @@
         "ERROR_REMOTE_FILE_EMPTY": "Fjärrsynkroniseringsfilen är tom. Det kan hända efter en avbruten synkronisering. Vill du skriva över fjärrdata med dina lokala data?",
         "ERROR_REMOTE_FILE_LOCKED": "Fjärrsynkroniseringsfilen är låst av servern. Det kan lösa sig vid nästa synkroniseringsförsök.",
         "ERROR_REMOTE_RESPONSE_NOT_SYNC_DATA": "Synkroniseringsservern svarade med en webbsida i stället för dina synkroniseringsdata (t.ex. en inloggnings-, proxy- eller felsida). Dina fjärrdata är troligen intakta — kontrollera serverns URL, inloggningsuppgifter och nätverk och försök igen. Om problemet kvarstår kan du skriva över fjärrdata via Synkroniseringsinställningar → Tvinga överskrivning.",
-        "ERROR_SYNC_VERSION_MISMATCH": "Fjärrsynkroniseringsdata använder en inkompatibel formatversion. Se till att alla enheter kör samma version av Super Productivity.",
+        "ERROR_SYNC_VERSION_MISMATCH": "Fjärrsynkroniseringsdata använder en inkompatibel formatversion. Se till att alla enheter kör samma version av TimeTracker.",
         "REMOTE_NOT_ENCRYPTED": "De synkroniserade data är inte krypterade, men kryptering är aktiverad på den här enheten, så de avvisades. Om du stängde av krypteringen på en annan enhet stänger du av den även här i synkroniseringsinställningarna för att fortsätta.",
         "UNSUPPORTED_MULTI_ENTITY_CONFLICT": "Synkroniseringen stoppades av säkerhetsskäl för att undvika dataförlust. Rapportera den här koden: {{details}}",
         "WARN_CLIENT_ID_REGENERATED": "Synkroniseringsenhetens ID var ogiltigt och har skapats om. En synkroniseringskonflikt kan uppstå vid nästa synkronisering.",
@@ -1936,7 +1936,7 @@
     "IMPORT_FROM_FILE": "Importera från fil",
     "IMPORT_FROM_TODOIST": "Importera från Todoist",
     "IMPORT_FROM_URL": "Importera från URL",
-    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Ange den fullständiga URL-adressen till den Super Productivity säkerhetskopia JSON-fil som du vill importera.",
+    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Ange den fullständiga URL-adressen till den TimeTracker säkerhetskopia JSON-fil som du vill importera.",
     "IMPORT_FROM_URL_DIALOG_TITLE": "Importera från URL",
     "OPEN_IMPORT_FROM_URL_DIALOG": "Importera från URL",
     "PRIVACY_EXPORT": "Exportera data (anonymiserad)",
@@ -2122,7 +2122,7 @@
       "EXPAND_SUB_TASKS": "Expandera deluppgifter",
       "GLOBAL_ADD_NOTE": "Lägg till ny anteckning",
       "GLOBAL_ADD_TASK": "Lägg till ny uppgift",
-      "GLOBAL_SHOW_HIDE": "Visa/dölj Super Productivity",
+      "GLOBAL_SHOW_HIDE": "Visa/dölj TimeTracker",
       "GLOBAL_TOGGLE_TASK_START": "Växla tidsspårning för senaste aktiva uppgift",
       "GLOBAL_TOGGLE_TASK_WIDGET": "Visa/dölj uppgiftswidget",
       "GO_TO_DAILY_AGENDA": "Gå till Agenda",
@@ -2258,7 +2258,7 @@
       "IS_VERTICAL_ACTION_BAR": "Vertikalt åtgärdsfält på sidan (experimentellt)",
       "IS_VERTICAL_ACTION_BAR_HINT": "Flyttar knapparna i sidhuvudet till en vertikal remsa vid fönstrets högra kant. Endast skrivbord.",
       "LOCAL_REST_API_TOKEN": "Åtkomsttoken",
-      "LOCAL_REST_API_TOKEN_ERROR": "Åtkomsttoken kunde inte sparas, så API:et körs inte. Kontrollera att Super Productivity kan skriva till sin datamapp och använd sedan Generera om för att försöka igen.",
+      "LOCAL_REST_API_TOKEN_ERROR": "Åtkomsttoken kunde inte sparas, så API:et körs inte. Kontrollera att TimeTracker kan skriva till sin datamapp och använd sedan Generera om för att försöka igen.",
       "LOCAL_REST_API_TOKEN_REGENERATE": "Generera om åtkomsttoken",
       "LOCAL_REST_API_TOKEN_REGENERATE_ERROR": "Den nya åtkomsttoken kunde inte sparas. Den tidigare token gäller fortfarande.",
       "START_OF_NEXT_DAY": "Starttid nästa dag",
@@ -2283,7 +2283,7 @@
       "DEFAULT_TASK_REMIND_OPTION": "Standardpåminnelsealternativ valt vid skapande av uppgifter",
       "DISABLE_REMINDERS": "Inaktivera alla påminnelser",
       "DUE_DATE_NOTIFICATION_HOUR": "Timme för visning av förfallodatumsaviseringar (0-23)",
-      "HELP": "<p><strong>Viktigt:</strong> Påminnelser använder <strong>lokala aviseringar</strong>, inte push-aviseringar. Detta innebär att appen måste ha öppnats minst en gång på din enhet för att påminnelser ska schemaläggas. Påminnelser inställda på en annan enhet visas först efter att appen synkroniserar på målenheten.</p><p>På <strong>iOS</strong>, se till att aviseringar är aktiverade för Super Productivity i enhetsinställningarna under «Inställningar» > «Aviseringar».</p>",
+      "HELP": "<p><strong>Viktigt:</strong> Påminnelser använder <strong>lokala aviseringar</strong>, inte push-aviseringar. Detta innebär att appen måste ha öppnats minst en gång på din enhet för att påminnelser ska schemaläggas. Påminnelser inställda på en annan enhet visas först efter att appen synkroniserar på målenheten.</p><p>På <strong>iOS</strong>, se till att aviseringar är aktiverade för TimeTracker i enhetsinställningarna under «Inställningar» > «Aviseringar».</p>",
       "IS_COUNTDOWN_BANNER_ENABLED": "Visa nedräkningsbanner innan påminnelser förfaller",
       "IS_FOCUS_WINDOW": "Fokusera appfönstret när påminnelse utlöses",
       "NOTIFY_ON_DUE_DATE": "Visa aviseringar för uppgifter som förfaller idag",
@@ -2469,7 +2469,7 @@
     "ARCHIVED_PROJECTS": "Arkiverade projekt"
   },
   "MIGRATE": {
-    "C_DOWNLOAD_BACKUP": "Vill du ladda ner en säkerhetskopia av dina gamla data (kan användas med äldre versioner av Super Productivity)?",
+    "C_DOWNLOAD_BACKUP": "Vill du ladda ner en säkerhetskopia av dina gamla data (kan användas med äldre versioner av TimeTracker)?",
     "DETECTED_LEGACY": "Vi har hittat gamla data. Vi flyttar dem åt dig!",
     "DIALOG_MESSAGE": "Vi uppdaterar hur dina data lagras för förbättrad synkroniseringspålitlighet. En säkerhetskopia laddas ner automatiskt.",
     "DIALOG_TITLE": "Migrerar dina data",
@@ -2490,10 +2490,10 @@
     "TASK_MARKED_DONE": "Uppgift markerad som klar"
   },
   "ONBOARDING": {
-    "TITLE": "Hur vill du använda Super Productivity?",
+    "TITLE": "Hur vill du använda TimeTracker?",
     "SUBTITLE": "Välj en inställning som passar ditt arbetsflöde. Du kan alltid ändra detta senare i Inställningar.",
     "PRIVACY_HINT": "Dina data förblir säkert på din enhet. Inget skickas till en server.",
-    "SYNC_CTA": "Använder du redan Super Productivity på en annan enhet?",
+    "SYNC_CTA": "Använder du redan TimeTracker på en annan enhet?",
     "SYNC_CTA_LINK": "Konfigurera synkronisering",
     "PRESETS": {
       "SIMPLE_TODO": {
@@ -2574,7 +2574,7 @@
       "OPEN_LINK": "Öppna Plainspace",
       "STEP_1": "Öppna Plainspace och välj en av dina Spaces (eller skapa en).",
       "STEP_2": "Öppna panelen People och expandera sedan Advanced → API tokens.",
-      "STEP_3": "Ge token ett namn (t.ex. ”Super Productivity”) och skapa den.",
+      "STEP_3": "Ge token ett namn (t.ex. ”TimeTracker”) och skapa den.",
       "STEP_4": "Kopiera token och klistra in den nedan.",
       "TITLE": "Anslut till Plainspace",
       "TOKEN_HELP": "Skapa en API-token i Plainspace och klistra sedan in den nedan.",

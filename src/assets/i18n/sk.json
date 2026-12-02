@@ -3,7 +3,7 @@
     "B_INSTALL": {
       "IGNORE": "Ignorovať",
       "INSTALL": "Insťalovať",
-      "MSG": "Chcete nainštalovať aplikáciu Super Productivity ako PWA?"
+      "MSG": "Chcete nainštalovať aplikáciu TimeTracker ako PWA?"
     },
     "B_OFFLINE": "Boli ste odpojení od internetu. Synchronizácia a vyžiadanie údajov nebudú fungovať.",
     "B_RECOVERY_POINT": {
@@ -13,12 +13,12 @@
     },
     "B_SYNC_SAFETY": {
       "DISMISS": "Teraz nie",
-      "MSG": "Super Productivity používate už nejaký čas. Nastavte synchronizáciu, aby ste zálohovali svoje údaje a udržali ich v bezpečí na všetkých zariadeniach.",
+      "MSG": "TimeTracker používate už nejaký čas. Nastavte synchronizáciu, aby ste zálohovali svoje údaje a udržali ich v bezpečí na všetkých zariadeniach.",
       "SETUP": "Nastaviť synchronizáciu"
     },
     "B_UPDATE_AVAILABLE": {
       "DOWNLOAD": "Stiahnuť",
-      "MSG": "Je k dispozícii nová verzia Super Productivity ({{version}})."
+      "MSG": "Je k dispozícii nová verzia TimeTracker ({{version}})."
     },
     "CONTEXT_MENU": {
       "CHANGE_BACKGROUND": "Zmeniť pozadie",
@@ -82,13 +82,13 @@
   },
   "DONATE_PAGE": {
     "BUTTON_TEXT": "Darovať cez GitHub sponzorov",
-    "INTRO_1": "Super Productivity je financovaný výlučne komunitou. Neexistuje žiadne sledovanie, žiadne reklamy a žiadne zhromažďovanie údajov — vaše úlohy zostávajú na vašom zariadení.",
+    "INTRO_1": "TimeTracker je financovaný výlučne komunitou. Neexistuje žiadne sledovanie, žiadne reklamy a žiadne zhromažďovanie údajov — vaše úlohy zostávajú na vašom zariadení.",
     "INTRO_2": "Ak si vážite tento prístup a chcete, aby projekt zostal zdravý a vyvíjal sa, dobrovoľný príspevok je veľmi ocenený."
   },
   "EXAMPLE_TASKS": {
     "LEARN_KEYBOARD_SHORTCUTS": {
       "TITLE": "Naučte sa klávesové skratky",
-      "NOTES": "Super Productivity je navrhnuté na ovládanie klávesnicou. Naučte sa skratky, aby ste pracovali rýchlejšie.\n\n**Ako začať:**\n1. Otvorte **bočné menu**\n2. Prejdite na **Pomoc**\n3. Kliknite na **Prehliadka klávesovej navigácie**"
+      "NOTES": "TimeTracker je navrhnuté na ovládanie klávesnicou. Naučte sa skratky, aby ste pracovali rýchlejšie.\n\n**Ako začať:**\n1. Otvorte **bočné menu**\n2. Prejdite na **Pomoc**\n3. Kliknite na **Prehliadka klávesovej navigácie**"
     },
     "CREATE_PROJECT": {
       "TITLE": "Vytvorte svoj prvý projekt",
@@ -211,7 +211,7 @@
       "FEEDBACK_PUBLIC": "Napísať na GitHub Discussions",
       "FEEDBACK_PUBLIC_DESC": "Ostatní vidia a môžu reagovať",
       "FEEDBACK_TITLE": "Ako chcete pomôcť?",
-      "TITLE": "Páči sa vám Super Productivity?",
+      "TITLE": "Páči sa vám TimeTracker?",
       "TXT": "Je to <strong>bezplatný projekt s otvoreným zdrojovým kódom</strong> vytváraný nadšencami – žiadne sledovanie, žiadne reklamy. Hodnotenie alebo krátka správa pomáha, aby ho našlo viac ľudí."
     },
     "DROPBOX": {
@@ -235,13 +235,13 @@
       }
     },
     "ISSUE": {
-      "CROSS_ORIGIN_BROWSER_WARNING": "Táto integrácia pravdepodobne nebude fungovať vo vašom prehliadači. Stiahnite si verziu aplikácie Super Productivity pre počítače alebo Android!",
+      "CROSS_ORIGIN_BROWSER_WARNING": "Táto integrácia pravdepodobne nebude fungovať vo vašom prehliadači. Stiahnite si verziu aplikácie TimeTracker pre počítače alebo Android!",
       "DEFAULT": {
         "ISSUE_STR": "problém",
         "ISSUES_STR": "problémy"
       },
       "DEFAULT_PROJECT_DESCRIPTION": "Projekt priradený k úlohám vytvoreným z problémov.",
-      "DEFAULT_PROJECT_LABEL": "Predvolený projekt Super produktivita",
+      "DEFAULT_PROJECT_LABEL": "Predvolený projekt TimeTracker",
       "DIALOG": {
         "ADVANCED_CONFIG": "Pokročilé nastavenia",
         "DELETE_CONFIRM": "Naozaj chcete odstrániť tohto poskytovateľa úloh? Odstránenie znamená, že <strong>všetky predtým importované úlohy stratia svoju väzbu</strong>. Túto akciu nie je možné vrátiť späť\\!",
@@ -951,9 +951,9 @@
         },
         "TITLE": "Synchronizácia",
         "WEB_DAV": {
-          "CORS_INFO": "<strong>Making it work on MOBILE and in the browser:</strong> To make this work for mobile or the browser you need to whitelist Super Productivity for CORS requests for your Nextcloud instance. This can have negative security implications! Please <a href='https://github.com/nextcloud/server/issues/3131'>refer to this thread for more information</a>. One approach to make this work on mobile is whitelisting \"https://app.super-productivity.com\" via the nextcloud app <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. Use at your own risk!</p>",
+          "CORS_INFO": "<strong>Making it work on MOBILE and in the browser:</strong> To make this work for mobile or the browser you need to whitelist TimeTracker for CORS requests for your Nextcloud instance. This can have negative security implications! Please <a href='https://github.com/nextcloud/server/issues/3131'>refer to this thread for more information</a>. One approach to make this work on mobile is whitelisting \"https://app.super-productivity.com\" via the nextcloud app <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. Use at your own risk!</p>",
           "D_SYNC_FOLDER_PATH": "Cesta relatívna k koreňu WebDAV servera, kde budú uložené synchronizačné súbory (napr. ' /super-productivity' alebo ' /'). Toto NIE je interná cesta vášho servera.",
-          "INFO": "Implementácie WebDAV sa bohužiaľ veľmi líšia. Super Productivity je známy tým, že dobre funguje s Nextcloud, <strong>ale nemusí fungovať s vaším poskytovateľom</strong>.",
+          "INFO": "Implementácie WebDAV sa bohužiaľ veľmi líšia. TimeTracker je známy tým, že dobre funguje s Nextcloud, <strong>ale nemusí fungovať s vaším poskytovateľom</strong>.",
           "L_BASE_URL": "Základná URL adresa",
           "L_PASSWORD": "Heslo",
           "L_SYNC_FOLDER_PATH": "Cesta k priečinku synchronizácie",
@@ -962,7 +962,7 @@
           "S_FILL_ALL_FIELDS": "Najskôr vyplňte všetky polia WebDAV",
           "S_TEST_FAIL": "Test pripojenia zlyhal: {{error}} - Cieľová URL: {{url}}",
           "S_TEST_SUCCESS": "Test pripojenia úspešný! Cieľová URL: {{url}}",
-          "CONDITIONAL_HEADER_WARNING_MSG": "Váš WebDAV server nepodporuje podmienené hlavičky (If-Unmodified-Since). To znamená, že Super Productivity nemôže detekovať súbežné zmeny z iných zariadení počas nahrávania.<br><br>Synchronizácia bude naďalej fungovať, ale existuje malé riziko konfliktov dát, ak súčasne vykonávate zmeny na viacerých zariadeniach.",
+          "CONDITIONAL_HEADER_WARNING_MSG": "Váš WebDAV server nepodporuje podmienené hlavičky (If-Unmodified-Since). To znamená, že TimeTracker nemôže detekovať súbežné zmeny z iných zariadení počas nahrávania.<br><br>Synchronizácia bude naďalej fungovať, ale existuje malé riziko konfliktov dát, ak súčasne vykonávate zmeny na viacerých zariadeniach.",
           "CONDITIONAL_HEADER_WARNING_TITLE": "Znížená bezpečnosť synchronizácie"
         },
         "BTN_DISABLE_ENCRYPTION": "Zakázať šifrovanie",
@@ -1105,7 +1105,7 @@
         "ERROR_REMOTE_FILE_CORRUPTED": "Vzdialené synchronizačné dáta sú nečitateľné (môžu byť skrátené alebo poškodené). Vaše lokálne dáta sú v bezpečí. Vzdialené dáta môžete prepísať lokálnymi.",
         "ERROR_REMOTE_FILE_EMPTY": "Vzdialený synchronizačný súbor je prázdny. Môže sa to stať po prerušenej synchronizácii. Prepísať vzdialený súbor lokálnymi dátami?",
         "ERROR_REMOTE_FILE_LOCKED": "Vzdialený synchronizačný súbor je uzamknutý serverom. Problém sa môže vyriešiť pri ďalšom pokuse o synchronizáciu.",
-        "ERROR_SYNC_VERSION_MISMATCH": "Vzdialené synchronizačné dáta používajú nekompatibilnú verziu formátu. Uistite sa, že všetky zariadenia používajú rovnakú verziu Super Productivity.",
+        "ERROR_SYNC_VERSION_MISMATCH": "Vzdialené synchronizačné dáta používajú nekompatibilnú verziu formátu. Uistite sa, že všetky zariadenia používajú rovnakú verziu TimeTracker.",
         "WARN_CLIENT_ID_REGENERATED": "ID synchronizačného zariadenia bolo neplatné a vygenerovalo sa znova. Pri ďalšej synchronizácii môže dôjsť ku konfliktu.",
         "FORCE_UPLOAD_FAILED": "Dáta na serveri sa nepodarilo prepísať. Vaše lokálne zmeny zostávajú k dispozícii.",
         "HYDRATION_FALLBACK_RECOVERY": "Uložené dáta sa nepodarilo načítať — zobrazuje sa obsah, ktorý bolo možné obnoviť z lokálneho záznamu. Chýbajúce položky možno obnoviť úplnou synchronizáciou alebo importom zálohy.",
@@ -1978,7 +1978,7 @@
     "EXPORT_DATA": "Export Data",
     "IMPORT_FROM_FILE": "Import from file",
     "IMPORT_FROM_URL": "Importovať z URL",
-    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Prosím, zadajte úplnú URL zálohovacieho súboru JSON zo Super Productivity, ktorý chcete importovať.",
+    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Prosím, zadajte úplnú URL zálohovacieho súboru JSON zo TimeTracker, ktorý chcete importovať.",
     "IMPORT_FROM_URL_DIALOG_TITLE": "Importovať z URL",
     "OPEN_IMPORT_FROM_URL_DIALOG": "Importovať z URL",
     "PRIVACY_EXPORT": "Exportovať údaje (anonymizované)",
@@ -2160,7 +2160,7 @@
       "EXPAND_SUB_TASKS": "Rozbaliť podúlohy",
       "GLOBAL_ADD_NOTE": "Pridať novú poznámku",
       "GLOBAL_ADD_TASK": "Pridať novú úlohu",
-      "GLOBAL_SHOW_HIDE": "Zobraziť/skryť Super Productivity",
+      "GLOBAL_SHOW_HIDE": "Zobraziť/skryť TimeTracker",
       "GLOBAL_TOGGLE_TASK_START": "Prepnúť sledovanie času pre poslednú aktívnu úlohu",
       "GO_TO_DAILY_AGENDA": "Prejdite na Agenda",
       "GO_TO_SCHEDULE": "Prejsť na časovú os",
@@ -2295,7 +2295,7 @@
       "IS_USE_CUSTOM_WINDOW_TITLE_BAR": "Použiť vlastný titulkový panel (len Windows/Linux)",
       "IS_USE_CUSTOM_WINDOW_TITLE_BAR_HINT": "Vyžaduje reštart na prejavenie zmien",
       "LOCAL_REST_API_TOKEN": "Prístupový token",
-      "LOCAL_REST_API_TOKEN_ERROR": "Prístupový token sa nepodarilo uložiť, takže API nebeží. Skontroluj, či môže Super Productivity zapisovať do svojho dátového priečinka, a potom to skús znova cez Vygenerovať znova.",
+      "LOCAL_REST_API_TOKEN_ERROR": "Prístupový token sa nepodarilo uložiť, takže API nebeží. Skontroluj, či môže TimeTracker zapisovať do svojho dátového priečinka, a potom to skús znova cez Vygenerovať znova.",
       "LOCAL_REST_API_TOKEN_REGENERATE": "Vygenerovať prístupový token znova",
       "LOCAL_REST_API_TOKEN_REGENERATE_ERROR": "Nový prístupový token sa nepodarilo uložiť. Predchádzajúci token je stále platný.",
       "START_OF_NEXT_DAY": "Čas začiatku nasledujúceho dňa",
@@ -2326,7 +2326,7 @@
       "IS_COUNTDOWN_BANNER_ENABLED": "Zobrazenie bannera s odpočítavaním pred termínom pripomenutia",
       "TITLE": "Pripomienky",
       "DUE_DATE_NOTIFICATION_HOUR": "Hodina zobrazenia upozornení na termíny (0-23)",
-      "HELP": "<p><strong>Dôležité:</strong> Pripomienky používajú <strong>lokálne upozornenia</strong>, nie push upozornenia. To znamená, že aplikácia musí byť na vašom zariadení aspoň raz otvorená, aby boli pripomienky naplánované. Pripomienky nastavené na inom zariadení sa zobrazia až po synchronizácii aplikácie na cieľovom zariadení.</p><p>Na <strong>iOS</strong> sa uistite, že upozornenia pre Super Productivity sú povolené v nastaveniach zariadenia pod 'Nastavenia' > 'Upozornenia'.</p>",
+      "HELP": "<p><strong>Dôležité:</strong> Pripomienky používajú <strong>lokálne upozornenia</strong>, nie push upozornenia. To znamená, že aplikácia musí byť na vašom zariadení aspoň raz otvorená, aby boli pripomienky naplánované. Pripomienky nastavené na inom zariadení sa zobrazia až po synchronizácii aplikácie na cieľovom zariadení.</p><p>Na <strong>iOS</strong> sa uistite, že upozornenia pre TimeTracker sú povolené v nastaveniach zariadenia pod 'Nastavenia' > 'Upozornenia'.</p>",
       "IS_FOCUS_WINDOW": "Zamerať okno aplikácie pri spustení pripomienky",
       "NOTIFY_ON_DUE_DATE": "Zobraziť upozornenia pre úlohy s termínom dnes",
       "USE_ALARM_STYLE_REMINDERS": "Použiť upozornenia typu alarm (len Android)",
@@ -2526,7 +2526,7 @@
     "ARCHIVED_PROJECTS": "Archivované projekty"
   },
   "MIGRATE": {
-    "C_DOWNLOAD_BACKUP": "Chcete si stiahnuť zálohu starších údajov (možno ich použiť so staršími verziami Super Productivity)?",
+    "C_DOWNLOAD_BACKUP": "Chcete si stiahnuť zálohu starších údajov (možno ich použiť so staršími verziami TimeTracker)?",
     "DETECTED_LEGACY": "Zistené staršie údaje. Migrujeme ho za vás!",
     "DIALOG_TITLE_ERROR": "Migrácia zlyhala",
     "E_MIGRATION_FAILED": "Migrácia zlyhala! s chybou:",
@@ -2542,7 +2542,7 @@
     "STATUS_PREPARING": "Príprava migrácie..."
   },
   "ONBOARDING": {
-    "TITLE": "Ako chcete používať Super Productivity?",
+    "TITLE": "Ako chcete používať TimeTracker?",
     "SUBTITLE": "Vyberte si nastavenie, ktoré zodpovedá vášmu pracovnému postupu. Môžete to kedykoľvek zmeniť v Nastaveniach.",
     "PRIVACY_HINT": "Vaše údaje zostávajú bezpečne na vašom zariadení. Na server sa nič neodosiela.",
     "PRESETS": {
@@ -2570,7 +2570,7 @@
       "OR_PRESS": "alebo stlačte",
       "SKIP_ARIA": "Zavrieť nápovedu"
     },
-    "SYNC_CTA": "Používate už Super Productivity v inom zariadení?",
+    "SYNC_CTA": "Používate už TimeTracker v inom zariadení?",
     "SYNC_CTA_LINK": "Nastaviť synchronizáciu"
   },
   "PDS": {
