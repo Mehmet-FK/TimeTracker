@@ -457,7 +457,7 @@ class PluginNodeExecutor {
         `Name (self-declared, unverified): ${name}`,
         `Version (self-declared): ${version}`,
         '',
-        'This is a third-party plugin. Super Productivity cannot verify its identity and cannot sandbox it.',
+        'This is a third-party plugin. TimeTracker cannot verify its identity and cannot sandbox it.',
         'If you allow it, the plugin can run any program with full access to your files and system.',
         'Your choice is remembered on this device until you disable, remove, or re-upload this plugin.',
         '',

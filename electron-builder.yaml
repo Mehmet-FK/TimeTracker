@@ -1,5 +1,5 @@
 appId: superProductivity
-productName: Super Productivity
+productName: TimeTracker
 artifactName: ${name}-${arch}.${ext}
 
 files:
@@ -87,7 +87,7 @@ portable:
   artifactName: ${name}.${ext}
 appx:
   applicationId: SuperProductivity
-  displayName: Super Productivity
+  displayName: TimeTracker
   publisherDisplayName: johannesjo
   publisher: CN=___-___
   identityName: ___johannesjo.SuperProductivity
@@ -121,7 +121,7 @@ rpm:
   fpm: ['--rpm-rpmbuild-define=_build_id_links none']
 # leads to Error: Please specify executable name as linux.executableName instead of linux.desktop.Exec
 #  desktop:
-#    Name: Super Productivity
+#    Name: TimeTracker
 #    Comment: A todo list and time tracking app
 #    Exec: superProductivity
 #    Terminal: false
