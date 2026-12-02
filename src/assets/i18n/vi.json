@@ -3,7 +3,7 @@
     "B_INSTALL": {
       "IGNORE": "Bỏ qua",
       "INSTALL": "Cài đặt",
-      "MSG": "Bạn có muốn cài đặt Super Productivity dưới dạng PWA (Ứng dụng web tiến bộ) không?"
+      "MSG": "Bạn có muốn cài đặt TimeTracker dưới dạng PWA (Ứng dụng web tiến bộ) không?"
     },
     "B_OFFLINE": "Bạn đang ngoại tuyến. Đồng bộ và yêu cầu dữ liệu từ nhà cung cấp sự cố sẽ không hoạt động.",
     "B_RECOVERY_POINT": {
@@ -19,12 +19,12 @@
     },
     "B_SYNC_SAFETY": {
       "DISMISS": "Để sau",
-      "MSG": "Bạn đã sử dụng Super Productivity một thời gian. Hãy thiết lập đồng bộ hóa để sao lưu dữ liệu của bạn và giữ an toàn trên mọi thiết bị.",
+      "MSG": "Bạn đã sử dụng TimeTracker một thời gian. Hãy thiết lập đồng bộ hóa để sao lưu dữ liệu của bạn và giữ an toàn trên mọi thiết bị.",
       "SETUP": "Thiết lập đồng bộ hóa"
     },
     "B_UPDATE_AVAILABLE": {
       "DOWNLOAD": "Tải xuống",
-      "MSG": "Đã có phiên bản mới của Super Productivity ({{version}})."
+      "MSG": "Đã có phiên bản mới của TimeTracker ({{version}})."
     },
     "CONTEXT_MENU": {
       "CHANGE_PROJECT_SETTINGS": "Thay đổi cài đặt dự án",
@@ -52,7 +52,7 @@
   "CONFIRM": {
     "AUTO_FIX": "Dữ liệu của bạn có vẻ bị hỏng (\"{{validityError}}\"). Bạn có muốn thử tự động sửa không? Điều này có thể dẫn đến mất dữ liệu một phần.",
     "DELETE_SECTION": "Bạn có chắc muốn xóa mục này? Các công việc trong đó sẽ được chuyển vào danh sách công việc.",
-    "RELOAD_AFTER_IDB_ERROR": "Lỗi cơ sở dữ liệu - Ứng dụng sẽ khởi động lại\n\nSuper Productivity không thể lưu dữ liệu! Thường do:\n• Không đủ dung lượng đĩa (phổ biến nhất)\n• Cập nhật ứng dụng trong nền\n• Người dùng Linux Snap: chạy 'snap set core experimental.refresh-app-awareness=true'\n\nCác thay đổi gần đây có thể chưa được lưu. Vui lòng giải phóng dung lượng nếu cần. Ứng dụng sẽ khởi động lại sau khi bạn đóng hộp thoại này.",
+    "RELOAD_AFTER_IDB_ERROR": "Lỗi cơ sở dữ liệu - Ứng dụng sẽ khởi động lại\n\nTimeTracker không thể lưu dữ liệu! Thường do:\n• Không đủ dung lượng đĩa (phổ biến nhất)\n• Cập nhật ứng dụng trong nền\n• Người dùng Linux Snap: chạy 'snap set core experimental.refresh-app-awareness=true'\n\nCác thay đổi gần đây có thể chưa được lưu. Vui lòng giải phóng dung lượng nếu cần. Ứng dụng sẽ khởi động lại sau khi bạn đóng hộp thoại này.",
     "RESTORE_FILE_BACKUP": "Có vẻ như KHÔNG CÓ DỮ LIỆU, nhưng có bản sao lưu tại \"{{dir}}\". Bạn có muốn khôi phục bản sao lưu mới nhất từ {{from}} không?",
     "RESTORE_FILE_BACKUP_ANDROID": "Có vẻ như KHÔNG CÓ DỮ LIỆU, nhưng có bản sao lưu. Bạn có muốn tải không?",
     "RESTORE_FILE_BACKUP_MOBILE": "Không tìm thấy dữ liệu trên thiết bị này, nhưng có bản sao lưu để khôi phục (công việc: {{tasks}}, dự án: {{projects}}). Khôi phục bản sao lưu này?",
@@ -89,13 +89,13 @@
   },
   "DONATE_PAGE": {
     "BUTTON_TEXT": "Quyên góp qua GitHub Sponsors",
-    "INTRO_1": "Super Productivity được tài trợ hoàn toàn bởi cộng đồng. Không có theo dõi, không có quảng cáo, không thu thập dữ liệu — công việc của bạn ở lại trên thiết bị của bạn.",
+    "INTRO_1": "TimeTracker được tài trợ hoàn toàn bởi cộng đồng. Không có theo dõi, không có quảng cáo, không thu thập dữ liệu — công việc của bạn ở lại trên thiết bị của bạn.",
     "INTRO_2": "Nếu bạn đánh giá cao cách tiếp cận này và muốn dự án phát triển bền vững, một khoản đóng góp tự nguyện rất được trân trọng."
   },
   "EXAMPLE_TASKS": {
     "LEARN_KEYBOARD_SHORTCUTS": {
       "TITLE": "Tìm hiểu phím tắt bàn phím",
-      "NOTES": "Super Productivity được thiết kế để sử dụng bằng bàn phím. Học các phím tắt để làm việc nhanh hơn.\n\n**Cách bắt đầu:**\n1. Mở **menu thanh bên**\n2. Vào **Trợ giúp**\n3. Nhấp **Hướng dẫn điều hướng bàn phím**"
+      "NOTES": "TimeTracker được thiết kế để sử dụng bằng bàn phím. Học các phím tắt để làm việc nhanh hơn.\n\n**Cách bắt đầu:**\n1. Mở **menu thanh bên**\n2. Vào **Trợ giúp**\n3. Nhấp **Hướng dẫn điều hướng bàn phím**"
     },
     "CREATE_PROJECT": {
       "TITLE": "Tạo dự án đầu tiên của bạn",
@@ -252,14 +252,14 @@
       }
     },
     "ISSUE": {
-      "CROSS_ORIGIN_BROWSER_WARNING": "Tích hợp này có thể sẽ không hoạt động trong trình duyệt web của bạn. Vui lòng tải xuống phiên bản máy tính hoặc Android của Super Productivity!",
+      "CROSS_ORIGIN_BROWSER_WARNING": "Tích hợp này có thể sẽ không hoạt động trong trình duyệt web của bạn. Vui lòng tải xuống phiên bản máy tính hoặc Android của TimeTracker!",
       "DEFAULT": {
         "ISSUE_STR": "sự cố",
         "ISSUES_STR": "sự cố"
       },
       "DEFAULT_NOTE_LABEL": "Ghi chú mặc định cho công việc được nhập",
       "DEFAULT_PROJECT_DESCRIPTION": "Dự án được gán cho công việc tạo từ sự cố.",
-      "DEFAULT_PROJECT_LABEL": "Dự án Super Productivity mặc định",
+      "DEFAULT_PROJECT_LABEL": "Dự án TimeTracker mặc định",
       "DEFAULT_TAGS_LABEL": "Nhãn mặc định cho công việc được nhập",
       "FORM": {
         "AUTO_ADD_TO_BACKLOG": "Tự động nhập vào dự án mặc định (yêu cầu dự án mặc định)",
@@ -1965,7 +1965,7 @@
     "IMPORT_FROM_FILE": "Nhập từ tệp",
     "IMPORT_FROM_TODOIST": "Nhập từ Todoist",
     "IMPORT_FROM_URL": "Nhập từ URL",
-    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Vui lòng nhập URL đầy đủ của tệp JSON sao lưu Super Productivity để nhập.",
+    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Vui lòng nhập URL đầy đủ của tệp JSON sao lưu TimeTracker để nhập.",
     "IMPORT_FROM_URL_DIALOG_TITLE": "Nhập từ URL",
     "OPEN_IMPORT_FROM_URL_DIALOG": "Nhập từ URL",
     "PRIVACY_EXPORT": "Xuất dữ liệu (ẩn danh)",
@@ -2151,7 +2151,7 @@
       "EXPAND_SUB_TASKS": "Mở rộng công việc con",
       "GLOBAL_ADD_NOTE": "Thêm ghi chú mới",
       "GLOBAL_ADD_TASK": "Thêm công việc mới",
-      "GLOBAL_SHOW_HIDE": "Hiện/ẩn Super Productivity",
+      "GLOBAL_SHOW_HIDE": "Hiện/ẩn TimeTracker",
       "GLOBAL_TOGGLE_TASK_START": "Bắt đầu/dừng theo dõi thời gian cho công việc đang hoạt động cuối",
       "GLOBAL_TOGGLE_TASK_WIDGET": "Hiển thị/ẩn tiện ích công việc",
       "GO_TO_DAILY_AGENDA": "Đến lịch trình hàng ngày",
@@ -2289,7 +2289,7 @@
       "IS_VERTICAL_ACTION_BAR": "Thanh thao tác dọc ở bên cạnh (thử nghiệm)",
       "IS_VERTICAL_ACTION_BAR_HINT": "Di chuyển các nút thao tác ở đầu trang vào một dải dọc ở cạnh phải cửa sổ. Chỉ dành cho máy tính.",
       "LOCAL_REST_API_TOKEN": "Token truy cập",
-      "LOCAL_REST_API_TOKEN_ERROR": "Không lưu được token truy cập, nên API không chạy. Hãy kiểm tra xem Super Productivity có ghi được vào thư mục dữ liệu của nó không, rồi dùng Tạo lại để thử lại.",
+      "LOCAL_REST_API_TOKEN_ERROR": "Không lưu được token truy cập, nên API không chạy. Hãy kiểm tra xem TimeTracker có ghi được vào thư mục dữ liệu của nó không, rồi dùng Tạo lại để thử lại.",
       "LOCAL_REST_API_TOKEN_REGENERATE": "Tạo lại token truy cập",
       "LOCAL_REST_API_TOKEN_REGENERATE_ERROR": "Không lưu được token truy cập mới. Token trước đó vẫn còn hiệu lực.",
       "START_OF_NEXT_DAY": "Thời gian bắt đầu của ngày tiếp theo",
@@ -2314,7 +2314,7 @@
       "DEFAULT_TASK_REMIND_OPTION": "Tùy chọn nhắc nhở mặc định khi tạo công việc",
       "DISABLE_REMINDERS": "Tắt tất cả nhắc nhở",
       "DUE_DATE_NOTIFICATION_HOUR": "Giờ hiển thị thông báo hạn chót (0-23)",
-      "HELP": "<p><strong>Quan trọng:</strong> Nhắc nhở sử dụng <strong>thông báo cục bộ</strong>, không phải thông báo đẩy. Điều này có nghĩa là ứng dụng cần được mở ít nhất một lần trên thiết bị của bạn để nhắc nhở được lên lịch. Nhắc nhở đặt trên thiết bị khác sẽ chỉ xuất hiện sau khi ứng dụng đồng bộ trên thiết bị đích.</p><p>Trên <strong>iOS</strong>, hãy đảm bảo thông báo được bật cho Super Productivity trong cài đặt thiết bị của bạn tại 'Cài đặt' > 'Thông báo'.</p>",
+      "HELP": "<p><strong>Quan trọng:</strong> Nhắc nhở sử dụng <strong>thông báo cục bộ</strong>, không phải thông báo đẩy. Điều này có nghĩa là ứng dụng cần được mở ít nhất một lần trên thiết bị của bạn để nhắc nhở được lên lịch. Nhắc nhở đặt trên thiết bị khác sẽ chỉ xuất hiện sau khi ứng dụng đồng bộ trên thiết bị đích.</p><p>Trên <strong>iOS</strong>, hãy đảm bảo thông báo được bật cho TimeTracker trong cài đặt thiết bị của bạn tại 'Cài đặt' > 'Thông báo'.</p>",
       "IS_COUNTDOWN_BANNER_ENABLED": "Hiển thị biểu ngữ đếm ngược trước khi nhắc nhở đến hạn",
       "IS_FOCUS_WINDOW": "Tập trung cửa sổ ứng dụng khi nhắc nhở được kích hoạt",
       "NOTIFY_ON_DUE_DATE": "Hiển thị thông báo cho công việc đến hạn hôm nay",
@@ -2510,7 +2510,7 @@
     "ARCHIVED_PROJECTS": "Dự án đã lưu trữ"
   },
   "MIGRATE": {
-    "C_DOWNLOAD_BACKUP": "Bạn có muốn tải xuống bản sao lưu dữ liệu cũ (có thể dùng với phiên bản cũ của Super Productivity)?",
+    "C_DOWNLOAD_BACKUP": "Bạn có muốn tải xuống bản sao lưu dữ liệu cũ (có thể dùng với phiên bản cũ của TimeTracker)?",
     "DETECTED_LEGACY": "Đã phát hiện dữ liệu cũ. Chúng tôi sẽ di chuyển nó cho bạn!",
     "DIALOG_MESSAGE": "Chúng tôi đang cập nhật cách lưu trữ dữ liệu để cải thiện độ tin cậy đồng bộ. Một bản sao lưu sẽ được tải xuống tự động.",
     "DIALOG_TITLE": "Đang di chuyển dữ liệu",
@@ -2531,22 +2531,22 @@
     "TASK_MARKED_DONE": "Công việc đã được đánh dấu hoàn thành"
   },
   "ONBOARDING": {
-    "TITLE": "Bạn muốn sử dụng Super Productivity như thế nào?",
+    "TITLE": "Bạn muốn sử dụng TimeTracker như thế nào?",
     "SUBTITLE": "Chọn một thiết lập phù hợp với quy trình làm việc của bạn. Bạn luôn có thể thay đổi sau trong Cài đặt.",
     "PRIVACY_HINT": "Dữ liệu của bạn được giữ an toàn trên thiết bị của bạn. Không có gì được gửi đến máy chủ.",
-    "SYNC_CTA": "Bạn đã dùng Super Productivity trên một thiết bị khác?",
+    "SYNC_CTA": "Bạn đã dùng TimeTracker trên một thiết bị khác?",
     "SYNC_CTA_LINK": "Thiết lập đồng bộ",
     "PRESETS": {
       "SIMPLE_TODO": {
-        "TITLE": "Bạn muốn sử dụng Super Productivity như thế nào?",
+        "TITLE": "Bạn muốn sử dụng TimeTracker như thế nào?",
         "DESCRIPTION": "Mô tả"
       },
       "TIME_TRACKER": {
-        "TITLE": "Bạn muốn sử dụng Super Productivity như thế nào?",
+        "TITLE": "Bạn muốn sử dụng TimeTracker như thế nào?",
         "DESCRIPTION": "Mô tả"
       },
       "PRODUCTIVITY_PRO": {
-        "TITLE": "Bạn muốn sử dụng Super Productivity như thế nào?",
+        "TITLE": "Bạn muốn sử dụng TimeTracker như thế nào?",
         "DESCRIPTION": "Mô tả"
       }
     },

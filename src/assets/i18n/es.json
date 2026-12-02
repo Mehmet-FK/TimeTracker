@@ -3,7 +3,7 @@
     "B_INSTALL": {
       "IGNORE": "Ignorar",
       "INSTALL": "Instalar",
-      "MSG": "¿Quieres instalar Super Productivity como una PWA?"
+      "MSG": "¿Quieres instalar TimeTracker como una PWA?"
     },
     "B_OFFLINE": "Estás desconectado de internet. La sincronización y la solicitud de datos al proveedor de incidencias no funcionarán.",
     "B_RECOVERY_POINT": {
@@ -19,12 +19,12 @@
     },
     "B_SYNC_SAFETY": {
       "DISMISS": "Ahora no",
-      "MSG": "Llevas un tiempo usando Super Productivity. Configura la sincronización para hacer una copia de seguridad de tus datos y mantenerlos seguros en todos tus dispositivos.",
+      "MSG": "Llevas un tiempo usando TimeTracker. Configura la sincronización para hacer una copia de seguridad de tus datos y mantenerlos seguros en todos tus dispositivos.",
       "SETUP": "Configurar sincronización"
     },
     "B_UPDATE_AVAILABLE": {
       "DOWNLOAD": "Descargar",
-      "MSG": "Hay una nueva versión de Super Productivity disponible ({{version}})."
+      "MSG": "Hay una nueva versión de TimeTracker disponible ({{version}})."
     },
     "CONTEXT_MENU": {
       "CHANGE_BACKGROUND": "Cambiar fondo",
@@ -82,13 +82,13 @@
   },
   "DONATE_PAGE": {
     "BUTTON_TEXT": "Donar a través de GitHub Sponsors",
-    "INTRO_1": "Super Productivity está financiada enteramente por la comunidad. No hay rastreo, ni anuncios, ni recolección de datos — tus tareas se quedan en tu dispositivo.",
+    "INTRO_1": "TimeTracker está financiada enteramente por la comunidad. No hay rastreo, ni anuncios, ni recolección de datos — tus tareas se quedan en tu dispositivo.",
     "INTRO_2": "Si valoras este enfoque y quieres mantener el proyecto saludable y en evolución, se agradece enormemente una donación voluntaria."
   },
   "EXAMPLE_TASKS": {
     "LEARN_KEYBOARD_SHORTCUTS": {
       "TITLE": "Aprende los atajos de teclado",
-      "NOTES": "Super Productivity está diseñado para usarse con el teclado. Aprende los atajos para trabajar más rápido.\n\n**Cómo empezar:**\n1. Abre el **menú de la barra lateral**\n2. Ve a **Ayuda**\n3. Haz clic en **Tour de navegación con teclado**"
+      "NOTES": "TimeTracker está diseñado para usarse con el teclado. Aprende los atajos para trabajar más rápido.\n\n**Cómo empezar:**\n1. Abre el **menú de la barra lateral**\n2. Ve a **Ayuda**\n3. Haz clic en **Tour de navegación con teclado**"
     },
     "CREATE_PROJECT": {
       "TITLE": "Crea tu primer proyecto",
@@ -222,7 +222,7 @@
       "FEEDBACK_PUBLIC": "Publicar en GitHub Discussions",
       "FEEDBACK_PUBLIC_DESC": "Otros pueden verlo y responder",
       "FEEDBACK_TITLE": "¿Cómo te gustaría ayudar?",
-      "TITLE": "¿Te gusta Super Productivity?",
+      "TITLE": "¿Te gusta TimeTracker?",
       "TXT": "Es un proyecto <strong>gratuito y de código abierto</strong> hecho por entusiastas — sin rastreo ni anuncios. Una calificación o un mensaje breve ayuda a que más personas lo descubran."
     },
     "DROPBOX": {
@@ -246,13 +246,13 @@
       }
     },
     "ISSUE": {
-      "CROSS_ORIGIN_BROWSER_WARNING": "Es probable que esta integración no funcione en tu navegador. ¡Por favor, descarga la versión de escritorio o Android de Super Productivity!",
+      "CROSS_ORIGIN_BROWSER_WARNING": "Es probable que esta integración no funcione en tu navegador. ¡Por favor, descarga la versión de escritorio o Android de TimeTracker!",
       "DEFAULT": {
         "ISSUE_STR": "incidencia",
         "ISSUES_STR": "incidencias"
       },
       "DEFAULT_PROJECT_DESCRIPTION": "Proyecto asignado a tareas creadas desde incidencias.",
-      "DEFAULT_PROJECT_LABEL": "Proyecto predeterminado de Super Productivity",
+      "DEFAULT_PROJECT_LABEL": "Proyecto predeterminado de TimeTracker",
       "DIALOG": {
         "ADVANCED_CONFIG": "Configuración avanzada",
         "DELETE_CONFIRM": "¿Está seguro de que desea eliminar este proveedor de incidencias? Eliminarlo significa que <strong>todas las tareas de incidencias importadas previamente perderán su referencia</strong>. ¡Esta acción no se puede deshacer!",
@@ -1111,11 +1111,11 @@
         },
         "TITLE": "Sincronización",
         "WEB_DAV": {
-          "CONDITIONAL_HEADER_WARNING_MSG": "Tu servidor WebDAV no soporta cabeceras condicionales. Super Productivity no puede detectar cambios concurrentes durante la subida.<br><br>La sincronización funcionará, pero hay un pequeño riesgo de conflictos si cambias datos en varios dispositivos a la vez.",
+          "CONDITIONAL_HEADER_WARNING_MSG": "Tu servidor WebDAV no soporta cabeceras condicionales. TimeTracker no puede detectar cambios concurrentes durante la subida.<br><br>La sincronización funcionará, pero hay un pequeño riesgo de conflictos si cambias datos en varios dispositivos a la vez.",
           "CONDITIONAL_HEADER_WARNING_TITLE": "Seguridad de sincronización reducida",
-          "CORS_INFO": "<strong>Hacerlo funcionar en el navegador:</strong> Para hacer que esto funcione en el navegador necesitas poner en la lista blanca a Super Productivity para solicitudes CORS en tu servidor webdav. ¡Esto puede tener implicaciones negativas de seguridad! Para nextcloud por favor <a href='https://github.com/nextcloud/server/issues/3131'>consulta este hilo para más información</a>. Un enfoque para hacer que esto funcione en el móvil es poner en la lista blanca \"https://app.super-productivity.com\" a través de la app nextcloud <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. ¡Úsalo bajo tu propio riesgo!</p>",
+          "CORS_INFO": "<strong>Hacerlo funcionar en el navegador:</strong> Para hacer que esto funcione en el navegador necesitas poner en la lista blanca a TimeTracker para solicitudes CORS en tu servidor webdav. ¡Esto puede tener implicaciones negativas de seguridad! Para nextcloud por favor <a href='https://github.com/nextcloud/server/issues/3131'>consulta este hilo para más información</a>. Un enfoque para hacer que esto funcione en el móvil es poner en la lista blanca \"https://app.super-productivity.com\" a través de la app nextcloud <a href='https://apps.nextcloud.com/apps/webapppassword'>webapppassword</a>. ¡Úsalo bajo tu propio riesgo!</p>",
           "D_SYNC_FOLDER_PATH": "Ruta relativa a la raíz del servidor WebDAV donde se almacenarán los archivos de sincronización (por ejemplo, '/super-productivity' o '/'). Esta NO es la ruta interna de su servidor.",
-          "INFO": "Las implementaciones de WebDAV difieren mucho desafortunadamente. Se sabe que Super Productivity funciona bien con Nextcloud, <strong>pero podría no funcionar con tu proveedor</strong>.",
+          "INFO": "Las implementaciones de WebDAV difieren mucho desafortunadamente. Se sabe que TimeTracker funciona bien con Nextcloud, <strong>pero podría no funcionar con tu proveedor</strong>.",
           "L_BASE_URL": "URL Base",
           "L_PASSWORD": "Contraseña",
           "L_SYNC_FOLDER_PATH": "Ruta de la carpeta de sincronización",
@@ -1231,7 +1231,7 @@
         "ERROR_REMOTE_FILE_CORRUPTED": "Los datos de sincronización remotos no se pueden leer (posiblemente están truncados o dañados). Tus datos locales están seguros. Puedes sobrescribir los datos remotos con tus datos locales.",
         "ERROR_REMOTE_FILE_EMPTY": "El archivo de sincronización remoto está vacío. Esto puede ocurrir después de una sincronización interrumpida. ¿Sobrescribir el remoto con tus datos locales?",
         "ERROR_REMOTE_FILE_LOCKED": "El archivo de sincronización remoto está bloqueado por el servidor. Puede resolverse en el siguiente intento de sincronización.",
-        "ERROR_SYNC_VERSION_MISMATCH": "Los datos de sincronización remotos usan una versión de formato incompatible. Asegúrate de que todos los dispositivos ejecuten la misma versión de Super Productivity.",
+        "ERROR_SYNC_VERSION_MISMATCH": "Los datos de sincronización remotos usan una versión de formato incompatible. Asegúrate de que todos los dispositivos ejecuten la misma versión de TimeTracker.",
         "WARN_CLIENT_ID_REGENERATED": "El ID del dispositivo de sincronización no era válido y se ha regenerado. Puede producirse un conflicto de sincronización en la próxima sincronización.",
         "LEGACY_FORMAT_DETECTED": "Formato de sincronización incompatible: el almacenamiento remoto fue escrito por última vez por una versión anterior de la app (v16.x o anterior) que usa un formato de sincronización diferente. Actualiza todos tus dispositivos a la misma versión de la app. \"Forzar sobrescritura\" desbloquea este dispositivo escribiendo el nuevo formato junto a los archivos heredados; úsalo solo si ningún dispositivo antiguo volverá a sincronizarse con este remoto, de lo contrario divergirán silenciosamente de este dispositivo.",
         "SYNC_DATA_RECOVERED_FROM_BACKUP": "Se recuperaron los datos de sincronización desde la copia de seguridad porque no se pudo leer el archivo principal.",
@@ -1979,7 +1979,7 @@
     "IMPORT_FROM_FILE": "Importar desde archivo",
     "IMPORT_FROM_TODOIST": "Importar desde Todoist",
     "IMPORT_FROM_URL": "Importar desde URL",
-    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Por favor introduce la URL completa del archivo JSON de copia de seguridad de Super Productivity que quieres importar.",
+    "IMPORT_FROM_URL_DIALOG_DESCRIPTION": "Por favor introduce la URL completa del archivo JSON de copia de seguridad de TimeTracker que quieres importar.",
     "IMPORT_FROM_URL_DIALOG_TITLE": "Importar desde URL",
     "OPEN_IMPORT_FROM_URL_DIALOG": "Importar desde URL",
     "PRIVACY_EXPORT": "Exportar datos (anonimizados)",
@@ -2160,7 +2160,7 @@
       "EXPAND_SUB_TASKS": "Expandir Subtareas",
       "GLOBAL_ADD_NOTE": "Añadir nueva nota",
       "GLOBAL_ADD_TASK": "Añadir nueva tarea",
-      "GLOBAL_SHOW_HIDE": "Mostrar/Ocultar Super Productivity",
+      "GLOBAL_SHOW_HIDE": "Mostrar/Ocultar TimeTracker",
       "GLOBAL_TOGGLE_TASK_START": "Alternar seguimiento de tiempo para última tarea activa",
       "GLOBAL_TOGGLE_TASK_WIDGET": "Mostrar/ocultar el widget de tareas",
       "GO_TO_DAILY_AGENDA": "Ir a Agenda",
@@ -2297,7 +2297,7 @@
       "IS_VERTICAL_ACTION_BAR": "Barra de acciones vertical en el lateral (experimental)",
       "IS_VERTICAL_ACTION_BAR_HINT": "Mueve los botones de acción del encabezado a una franja vertical en el borde derecho de la ventana. Solo para escritorio.",
       "LOCAL_REST_API_TOKEN": "Token de acceso",
-      "LOCAL_REST_API_TOKEN_ERROR": "No se pudo guardar el token de acceso, por lo que la API no está en marcha. Comprueba que Super Productivity pueda escribir en su carpeta de datos y usa Regenerar para volver a intentarlo.",
+      "LOCAL_REST_API_TOKEN_ERROR": "No se pudo guardar el token de acceso, por lo que la API no está en marcha. Comprueba que TimeTracker pueda escribir en su carpeta de datos y usa Regenerar para volver a intentarlo.",
       "LOCAL_REST_API_TOKEN_REGENERATE": "Regenerar token de acceso",
       "LOCAL_REST_API_TOKEN_REGENERATE_ERROR": "No se pudo guardar el nuevo token de acceso. El token anterior sigue siendo válido.",
       "START_OF_NEXT_DAY": "Hora de inicio del siguiente día",
@@ -2326,7 +2326,7 @@
       "IS_COUNTDOWN_BANNER_ENABLED": "Mostrar banner de cuenta atrás antes del vencimiento de los recordatorios",
       "TITLE": "Recordatorios",
       "DUE_DATE_NOTIFICATION_HOUR": "Hora para mostrar notificaciones de vencimiento (0-23)",
-      "HELP": "<p><strong>Importante:</strong> Los recordatorios usan <strong>notificaciones locales</strong>, no notificaciones push. Esto significa que la aplicación necesita haber sido abierta al menos una vez en su dispositivo para que los recordatorios se programen. Los recordatorios establecidos en otro dispositivo solo aparecerán después de que la aplicación se sincronice en el dispositivo de destino.</p><p>En <strong>iOS</strong>, asegúrese de que las notificaciones estén habilitadas para Super Productivity en la configuración de su dispositivo en 'Ajustes' > 'Notificaciones'.</p>",
+      "HELP": "<p><strong>Importante:</strong> Los recordatorios usan <strong>notificaciones locales</strong>, no notificaciones push. Esto significa que la aplicación necesita haber sido abierta al menos una vez en su dispositivo para que los recordatorios se programen. Los recordatorios establecidos en otro dispositivo solo aparecerán después de que la aplicación se sincronice en el dispositivo de destino.</p><p>En <strong>iOS</strong>, asegúrese de que las notificaciones estén habilitadas para TimeTracker en la configuración de su dispositivo en 'Ajustes' > 'Notificaciones'.</p>",
       "IS_FOCUS_WINDOW": "Enfocar ventana de la aplicación cuando se active el recordatorio",
       "NOTIFY_ON_DUE_DATE": "Mostrar notificaciones para tareas que vencen hoy",
       "USE_ALARM_STYLE_REMINDERS": "Usar notificaciones tipo alarma (solo Android)",
@@ -2526,7 +2526,7 @@
     "ARCHIVED_PROJECTS": "Proyectos archivados"
   },
   "MIGRATE": {
-    "C_DOWNLOAD_BACKUP": "¿Quieres descargar una copia de seguridad de tus datos heredados (se puede usar con versiones anteriores de Super Productivity)?",
+    "C_DOWNLOAD_BACKUP": "¿Quieres descargar una copia de seguridad de tus datos heredados (se puede usar con versiones anteriores de TimeTracker)?",
     "DETECTED_LEGACY": "Datos heredados detectados. ¡Los migraremos por ti!",
     "DIALOG_TITLE_ERROR": "Error en la migración",
     "E_MIGRATION_FAILED": "¡Falló la migración! con Error:",
@@ -2542,10 +2542,10 @@
     "STATUS_PREPARING": "Preparando migración..."
   },
   "ONBOARDING": {
-    "TITLE": "¿Cómo quieres usar Super Productivity?",
+    "TITLE": "¿Cómo quieres usar TimeTracker?",
     "SUBTITLE": "Elige una configuración que se adapte a tu forma de trabajar. Siempre puedes cambiar esto más tarde en Ajustes.",
     "PRIVACY_HINT": "Tus datos permanecen seguros en tu dispositivo. No se envía nada a un servidor.",
-    "SYNC_CTA": "¿Ya usas Super Productivity en otro dispositivo?",
+    "SYNC_CTA": "¿Ya usas TimeTracker en otro dispositivo?",
     "SYNC_CTA_LINK": "Configurar sincronización",
     "PRESETS": {
       "SIMPLE_TODO": {
